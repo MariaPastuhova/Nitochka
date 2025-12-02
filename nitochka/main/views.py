@@ -1,3 +1,7 @@
 from django.shortcuts import render
 
-# Create your views here.
+def first(request):
+    return render(request, 'main/first.html')
+
+def scheme(request):
+    return render(request, 'main/scheme.html')
