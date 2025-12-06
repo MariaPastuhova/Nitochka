@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nitochka</title>
+    <link rel="stylesheet" href="{% static 'main/css/first.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="auth-buttons">
+            {% if user.is_authenticated %}
+                <a href="{% url 'profile' %}" class="btn-auth profile-btn" title="Профиль">
+                    <i class="fas fa-user"></i>
+                    <span class="btn-text">Профиль</span>
+                </a>
+                <a href="{% url 'logout' %}" class="btn-auth logout-btn" title="Выйти">
+                    <span class="btn-text">Выйти</span>
+                    <i class="fas fa-sign-out-alt"></i>
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn-auth login-btn" title="Войти">
+                    <span class="btn-text">Вход</span>
+                    <i class="fas fa-sign-in-alt"></i>
+                </a>
+                <a href="{% url 'registration' %}" class="btn-auth register-btn" title="Регистрация">
+                    <span class="btn-text">Регистрация</span>
+                    <i class="fas fa-user-plus"></i>
+                </a>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>© 2025 Nitochka · Искусство создания прекрасного</p>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

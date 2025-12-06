@@ -1,0 +1,421 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nitochka - Регистрация</title>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #fef9f3 0%, #f7f1e9 100%);
+            color: #5d4037;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Декоративные элементы */
+        .decoration {
+            position: absolute;
+            opacity: 0.08;
+            z-index: -1;
+            font-size: 8rem;
+        }
+
+        .decoration-1 {
+            top: 10%;
+            right: 10%;
+            color: #d4b8a7;
+        }
+
+        .decoration-2 {
+            bottom: 10%;
+            left: 10%;
+            color: #e8d8c5;
+            transform: rotate(45deg);
+        }
+
+        .decoration-3 {
+            top: 50%;
+            left: 5%;
+            color: #8b7355;
+            font-size: 6rem;
+        }
+
+        /* Контейнер формы */
+        .register-container {
+            width: 100%;
+            max-width: 500px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(139, 115, 85, 0.15);
+            border: 1px solid rgba(232, 216, 197, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .register-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #d4b8a7, #e8d8c5, #d4b8a7);
+        }
+
+        /* Заголовок */
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: #8b7355;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(139, 115, 85, 0.1);
+        }
+
+        .subtitle {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.2rem;
+            color: #a1887f;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4b8a7, transparent);
+            margin: 20px auto;
+        }
+
+        /* Форма */
+        .auth-form {
+            margin-top: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: #7d6b58;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 20px;
+            border: 1px solid #e8d8c5;
+            border-radius: 12px;
+            background: #fbf8f4;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: #5d4037;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #d4b8a7;
+            box-shadow: 0 0 0 3px rgba(212, 184, 167, 0.2);
+            background: #ffffff;
+        }
+
+        .form-group input::placeholder {
+            color: #b8a99d;
+            font-style: italic;
+        }
+
+        /* Ошибки */
+        .error-messages {
+            background: #f9ece5;
+            border: 1px solid #e8d8c5;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 25px;
+            font-size: 1rem;
+            color: #8b7355;
+        }
+
+        .error-messages ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .error-messages li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .error-messages li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #d4b8a7;
+        }
+
+        /* Кнопки */
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: #d4b8a7;
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(212, 184, 167, 0.3);
+            margin-top: 20px;
+        }
+
+        .btn-primary:hover {
+            background: #c8a992;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212, 184, 167, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f5f0e8;
+            color: #7d6b58;
+            border: 1px solid #e8d8c5;
+            box-shadow: 0 4px 15px rgba(139, 115, 85, 0.1);
+            margin-top: 15px;
+        }
+
+        .btn-secondary:hover {
+            background: #e8d8c5;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(139, 115, 85, 0.15);
+        }
+
+        .icon {
+            font-size: 1.1rem;
+        }
+
+        /* Подсказки для пароля */
+        .password-help {
+            background: #f9f5f0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: #7d6b58;
+            border-left: 3px solid #d4b8a7;
+        }
+
+        .password-help ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 5px;
+        }
+
+        .password-help li {
+            margin-bottom: 5px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .password-help li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #8b7355;
+        }
+
+        /* Футер формы */
+        .form-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #f0e6dc;
+            color: #a1887f;
+            font-size: 1rem;
+        }
+
+        .form-footer a {
+            color: #8b7355;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .form-footer a:hover {
+            color: #d4b8a7;
+            text-decoration: underline;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .register-container {
+                padding: 30px;
+                max-width: 450px;
+            }
+
+            .logo {
+                font-size: 2.4rem;
+            }
+
+            .decoration {
+                font-size: 6rem;
+            }
+
+            .decoration-3 {
+                display: none;
+            }
+
+            .btn {
+                padding: 12px;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 25px 20px;
+            }
+
+            .logo {
+                font-size: 2.2rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .decoration {
+                font-size: 4rem;
+            }
+
+            .decoration-1, .decoration-2 {
+                opacity: 0.05;
+            }
+
+            .form-group input {
+                padding: 12px 16px;
+            }
+
+            .password-help {
+                font-size: 0.9rem;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="decoration decoration-1">✂️</div>
+    <div class="decoration decoration-2">🧵</div>
+    <div class="decoration decoration-3">🧶</div>
+
+    <div class="register-container">
+        <div class="header">
+            <h1 class="logo">Nitochka</h1>
+            <div class="divider"></div>
+            <p class="subtitle">Присоединяйтесь к творческому сообществу</p>
+        </div>
+
+        {% if form.errors %}
+        <div class="error-messages">
+            <p>Пожалуйста, исправьте следующие ошибки:</p>
+            <ul>
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="id_username">Имя пользователя</label>
+                <input type="text" name="username" id="id_username"
+                       placeholder="Придумайте уникальное имя"
+                       required
+                       {% if form.username.value %}value="{{ form.username.value }}"{% endif %}>
+            </div>
+
+
+            <div class="form-group">
+                <label for="id_password1">Пароль</label>
+                <input type="password" name="password1" id="id_password1"
+                       placeholder="Создайте надежный пароль"
+                       required>
+
+                <div class="password-help">
+                    <p>Пароль должен содержать:</p>
+                    <ul>
+                        <li>Не менее 8 символов</li>
+                        <li>Буквы в разных регистрах</li>
+                        <li>Цифры и специальные символы</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="id_password2">Подтверждение пароля</label>
+                <input type="password" name="password2" id="id_password2"
+                       placeholder="Повторите пароль"
+                       required>
+            </div>
+
+            <button class="btn btn-primary" type="submit">
+                <i class="fas fa-user-plus icon"></i>
+                <span>Создать аккаунт</span>
+            </button>
+
+            <a href="{% url 'login' %}" class="btn btn-secondary">
+                <i class="fas fa-sign-in-alt icon"></i>
+                <span>Уже есть аккаунт? Войти</span>
+            </a>
+        </form>
+
+        <div class="form-footer">
+            <p>Регистрируясь, вы соглашаетесь с <a href="#">правилами сообщества</a></p>
+        </div>
+    </div>
+
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -5,3 +5,6 @@ def first(request):
 
 def scheme(request):
     return render(request, 'main/scheme.html')
+
+def profile(request):
+    return render(request, 'main/profile.html')

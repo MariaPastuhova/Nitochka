@@ -1,74 +1,47 @@
+{% extends 'main/base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nitochka</title>
-    <link rel="stylesheet" href="{% static 'main/css/first.css' %}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body>
-    <!-- Шапка с кнопками входа -->
-    <header class="header">
-        <div class="auth-buttons">
-            <a href="#" class="btn-auth" id="loginButton">
-                <i class="fas fa-sign-in-alt"></i> Войти
-            </a>
-            <a href="#" class="btn-auth btn-register" id="registerButton">
-                <i class="fas fa-user-plus"></i> Регистрация
-            </a>
-        </div>
-    </header>
 
-    <!-- Основной контент -->
-    <main class="main-content">
-        <div class="container">
-            <h1 class="title">Мастерская рукоделия</h1>
-            <p class="subtitle">Выберите направление:</p>
+{% block content %}
+<div class="container">
+    <div class="title-container">
+        <h1 class="title">Nitochka</h1>
+        <div class="divider"></div>
+        <p class="subtitle">Искусство создания прекрасного</p>
+    </div>
 
-            <div class="buttons-grid">
-                <!-- Левая кнопка - Выкройки -->
-                <a href="#" class="main-btn btn-left" id="patternsBtn">
-                    <div class="btn-icon">
-                        <i class="fas fa-cut"></i>
-                    </div>
-                    <div class="btn-text">
-                        <h3>Выкройки</h3>
-                        <p>Швейные лекала и модели</p>
-                    </div>
-                </a>
-
-                <!-- Центральная кнопка - Схемы вышивки -->
-                <a href="{% url 'scheme' %}" class="main-btn btn-center" id="embroideryBtn">
-                    <div class="btn-icon">
-                        <i class="fas fa-cut"></i>
-                    </div>
-                    <div class="btn-text">
-                        <h3>Схемы вышивки</h3>
-                        <p>Дизайны для вышивания</p>
-                    </div>
-                </a>
-
-                <!-- Правая кнопка - Вязание -->
-                <a href="#" class="main-btn btn-right" id="knittingBtn">
-                    <div class="btn-icon">
-                        <i class="fas fa-cut"></i>
-                    </div>
-                    <div class="btn-text">
-                        <h3>Вязание</h3>
-                        <p>Узоры и модели</p>
-                    </div>
-                </a>
+    <div class="buttons-grid">
+        <a href="#" class="main-btn btn-patterns">
+            <div class="btn-icon">
+                <i class="fas fa-cut"></i>
             </div>
-        </div>
-    </main>
+            <div class="btn-text">
+                <h3>Выкройки</h3>
+                <p>Создайте свой идеальный наряд</p>
+            </div>
+            <div class="btn-overlay"></div>
+        </a>
 
-    <!-- Футер -->
-    <footer class="footer">
-        <p>© 2025 Nitochka Все права защищены.</p>
-    </footer>
+        <a href="{% url 'scheme' %}" class="main-btn btn-embroidery">
+            <div class="btn-icon">
+                <i class="fas fa-th"></i>
+            </div>
+            <div class="btn-text">
+                <h3>Схемы вышивки</h3>
+                <p>Искусство иглы и нити</p>
+            </div>
+            <div class="btn-overlay"></div>
+        </a>
 
-    <script src="{% static 'js/script.js' %}"></script>
-</body>
-</html>
+        <a href="#" class="main-btn btn-knitting">
+            <div class="btn-icon">
+                <i class="fas fa-socks"></i>
+            </div>
+            <div class="btn-text">
+                <h3>Вязание</h3>
+                <p>Уютные творения своими руками</p>
+            </div>
+            <div class="btn-overlay"></div>
+        </a>
+    </div>
+</div>
+{% endblock %}
