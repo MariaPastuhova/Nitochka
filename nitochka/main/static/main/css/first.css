@@ -437,3 +437,219 @@ body {
         font-size: 1rem;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+/* Компактная кнопка для детей */
+.kids-button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 15px;
+}
+
+.compact-btn {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 15px 25px;
+    text-decoration: none;
+    color: #5d4037;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(139, 115, 85, 0.08);
+    border: 1px solid rgba(212, 184, 167, 0.4);
+    width: 100%;
+    max-width: 450px;
+    height: 70px;
+}
+
+.compact-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(139, 115, 85, 0.15);
+    border-color: rgba(212, 184, 167, 0.6);
+}
+
+.compact-btn-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f8ede2 0%, #f0e2d1 100%);
+    color: #8b7355;
+    font-size: 1.4rem;
+    margin-right: 15px;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(139, 115, 85, 0.1);
+    transition: all 0.3s ease;
+}
+
+.compact-btn:hover .compact-btn-icon {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #f0e2d1 0%, #e8d8c5 100%);
+}
+
+.compact-btn-text {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.compact-btn-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: #5d4037;
+    line-height: 1.2;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.compact-btn-subtitle {
+    font-family: 'EB Garamond', serif;
+    font-size: 0.9rem;
+    color: #a1887f;
+    font-weight: 300;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.btn-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(212, 184, 167, 0.2);
+    color: #8b7355;
+    font-size: 0.9rem;
+    margin-left: 10px;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.compact-btn:hover .btn-arrow {
+    background: rgba(212, 184, 167, 0.3);
+    transform: translateX(3px);
+}
+
+.btn-kids .btn-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(232, 216, 197, 0.08), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.compact-btn:hover .btn-overlay {
+    opacity: 1;
+}
+
+/* Адаптивность для компактной кнопки */
+@media (max-width: 768px) {
+    .kids-button-container {
+        max-width: 400px;
+        margin-top: 25px;
+    }
+
+    .compact-btn {
+        height: 65px;
+        padding: 12px 20px;
+        max-width: 380px;
+    }
+
+    .compact-btn-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+        margin-right: 12px;
+    }
+
+    .compact-btn-title {
+        font-size: 1.2rem;
+    }
+
+    .compact-btn-subtitle {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .kids-button-container {
+        max-width: 100%;
+        padding: 0 10px;
+    }
+
+    .compact-btn {
+        height: 60px;
+        padding: 10px 16px;
+        border-radius: 12px;
+    }
+
+    .compact-btn-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+        margin-right: 10px;
+        border-radius: 10px;
+    }
+
+    .compact-btn-title {
+        font-size: 1.1rem;
+    }
+
+    .compact-btn-subtitle {
+        font-size: 0.8rem;
+    }
+
+    .btn-arrow {
+        width: 26px;
+        height: 26px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Убедимся, что все помещается на экране */
+@media (max-height: 700px) {
+    .kids-button-container {
+        margin-top: 20px;
+    }
+
+    .compact-btn {
+        height: 55px;
+        padding: 8px 15px;
+    }
+
+    .compact-btn-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .compact-btn-title {
+        font-size: 1.1rem;
+    }
+}
