@@ -13,6 +13,13 @@ def scheme(request):
     context = get_context(request)
     return render(request, "main/scheme.html", context)
 
+def patterns(request):
+    """Страница генератора выкроек."""
+    context = {
+        'title': 'Генератор выкроек',
+        'message': 'Добро пожаловать в генератор выкроек!'
+    }
+    return render(request, "main/patterns.html", context)
 
 def profile(request):
     """Страница пользовательского профиля."""
