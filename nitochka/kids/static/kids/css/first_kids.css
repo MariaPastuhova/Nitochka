@@ -14,7 +14,7 @@ body {
     flex-direction: column;
     position: relative;
     overflow-x: hidden;
-    overflow-y: hidden; /* Убираем вертикальную прокрутку */
+    overflow-y: auto; /* Возвращаем прокрутку для мобильных устройств */
 }
 
 /* Кнопка назад */
@@ -64,17 +64,17 @@ body {
     max-width: 1200px;
     width: 100%;
     margin: 0 auto;
-    padding: 60px 20px 5px; /* Значительно уменьшили верхний и нижний отступы - контент выше */
+    padding: 60px 20px 5px;
     flex: 1;
-    max-height: calc(100vh - 80px); /* Ограничиваем высоту для предотвращения прокрутки body */
-    overflow-y: auto; /* Разрешаем прокрутку внутри контейнера если нужно */
+    min-height: calc(100vh - 100px); /* Минимальная высота для нормального отображения */
 }
 
 .title-container {
     text-align: center;
-    margin-bottom: 40px; /* Уменьшили отступ снизу - контент выше */
+    margin-bottom: 40px;
     position: relative;
     z-index: 2;
+    padding-top: 100px; /* Отступ для логотипа */
 }
 
 .title {
@@ -101,15 +101,15 @@ body {
     color: #7a9a7a;
     font-weight: 300;
     letter-spacing: 0.8px;
-    margin-bottom: 55px; /* Добавляет отступ снизу */
+    margin-bottom: 55px;
 }
 
 /* Кнопки */
 .buttons-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px; /* Уменьшили gap между кнопками */
-    margin-top: 25px; /* Уменьшили отступ сверху - контент выше */
+    gap: 30px;
+    margin-top: 25px;
     position: relative;
     z-index: 2;
 }
@@ -117,7 +117,7 @@ body {
 .main-btn {
     background: rgba(255, 255, 255, 0.9);
     border-radius: 20px;
-    padding: 25px; /* Уменьшили padding кнопок */
+    padding: 25px;
     text-decoration: none;
     color: #4a5d4a;
     transition: all 0.4s ease;
@@ -154,10 +154,10 @@ body {
 }
 
 .btn-icon {
-    font-size: 2.8rem; /* Уменьшили размер иконок */
-    margin-bottom: 20px; /* Уменьшили отступ под иконками */
-    width: 90px; /* Уменьшили размер круга */
-    height: 90px; /* Уменьшили размер круга */
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    width: 90px;
+    height: 90px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -194,83 +194,202 @@ body {
 
 .btn-text h3 {
     font-family: 'Playfair Display', serif;
-    font-size: 1.6rem; /* Уменьшили размер заголовков */
+    font-size: 1.6rem;
     font-weight: 500;
-    margin-bottom: 8px; /* Уменьшили отступ */
+    margin-bottom: 8px;
     color: #4a5d4a;
 }
 
 .btn-text p {
     font-family: 'EB Garamond', serif;
-    font-size: 1rem; /* Уменьшили размер текста */
+    font-size: 1rem;
     color: #7a9a7a;
-    line-height: 1.5; /* Уменьшили межстрочный интервал */
+    line-height: 1.5;
     font-weight: 300;
+}
+
+/* Декоративные элементы */
+.decoration {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.leaf-1 {
+    width: 60px;
+    height: 60px;
+    background: url('../img/leaf1.png') center/contain no-repeat;
+    top: 10%;
+    left: 5%;
+    opacity: 0.6;
+}
+
+.leaf-2 {
+    width: 80px;
+    height: 80px;
+    background: url('../img/leaf2.png') center/contain no-repeat;
+    bottom: 20%;
+    right: 7%;
+    opacity: 0.5;
+}
+
+.leaf-3 {
+    width: 50px;
+    height: 50px;
+    background: url('../img/leaf3.png') center/contain no-repeat;
+    top: 40%;
+    right: 10%;
+    opacity: 0.4;
+}
+
+.flower-1 {
+    width: 70px;
+    height: 70px;
+    background: url('../img/flower1.png') center/contain no-repeat;
+    bottom: 30%;
+    left: 8%;
+    opacity: 0.5;
+}
+
+.flower-2 {
+    width: 90px;
+    height: 90px;
+    background: url('../img/flower2.png') center/contain no-repeat;
+    top: 15%;
+    right: 5%;
+    opacity: 0.6;
 }
 
 /* Футер */
 .footer {
-    text-align: center; /* Центрируем текст */
-    padding: 35px 0 25px; /* Увеличили отступы - полоска и текст еще ниже */
-    background: transparent; /* Прозрачный фон вместо белого */
+    text-align: center;
+    padding: 35px 0 25px;
+    background: transparent;
     width: 100%;
     z-index: 10;
-    position: relative; /* Добавляем для позиционирования псевдоэлемента */
+    position: relative;
 }
 
 .footer::before {
     content: '';
     position: absolute;
-    top: 40px; /* Увеличили до 25px - полоска еще ниже */
+    top: 40px;
     left: 50%;
     transform: translateX(-50%);
-    width: 80%; /* Ширина полоски 80% от ширины футера */
+    width: 80%;
     height: 1px;
-    background: rgba(91, 115, 91, 0.3); /* Темно-зеленая тонкая полоска */
+    background: rgba(91, 115, 91, 0.3);
 }
 
 .footer p {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.2rem; /* Увеличили шрифт футера */
+    font-size: 1.2rem;
     color: #6b8c6b;
     margin: 0;
-    margin-top: 30px; /* Увеличили до 30px - текст еще ниже от полоски */
+    margin-top: 30px;
 }
 
-/* Адаптивность */
-@media (max-width: 768px) {
+/* ================== */
+/* ЛОГОТИП В ШАПКЕ */
+/* ================== */
+.title-container::before {
+    content: '';
+    position: absolute;
+    top: -80px; /* Поднимаем логотип над заголовком */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px; /* Ширина логотипа */
+    height: 180px; /* Высота логотипа */
+    background: url('../img/log.png') center/contain no-repeat;
+    z-index: 2;
+    filter: drop-shadow(0 4px 8px rgba(107, 140, 107, 0.2));
+}
+
+/* ================== */
+/* ФОНОВАЯ КАРТИНКА */
+/* ================== */
+body::after {
+    content: '';
+    position: fixed;
+    top: 65%;
+    left: 50%;
+    width: 160vw;
+    height: 80vh;
+    background: url('../img/pict.png') center/contain no-repeat;
+    pointer-events: none;
+    z-index: -1;
+    transform: translate(-50%, -50%);
+    opacity: 0.46;
+}
+
+/* ================== */
+/* АДАПТАЦИЯ ДЛЯ ПЛАНШЕТОВ (768px - 1024px) */
+/* ================== */
+@media (max-width: 1024px) {
     .title {
-        font-size: 3rem;
+        font-size: 3.2rem;
+    }
+
+    .subtitle {
+        font-size: 1.3rem;
+    }
+
+    .buttons-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+
+    .title-container::before {
+        width: 160px;
+        height: 160px;
+        top: -70px;
+    }
+
+    body::after {
+        opacity: 0.35;
+        top: 63%;
+    }
+}
+
+/* ================== */
+/* АДАПТАЦИЯ ДЛЯ ПЛАНШЕТОВ В ПОРТРЕТНОЙ ОРИЕНТАЦИИ (600px - 768px) */
+/* ================== */
+@media (max-width: 768px) {
+    body {
+        overflow-y: auto; /* Разрешаем прокрутку на планшетах */
+    }
+
+    .title {
+        font-size: 2.8rem;
     }
 
     .subtitle {
         font-size: 1.2rem;
-        margin-bottom: 40px; /* Уменьшаем отступ на мобильных */
+        margin-bottom: 40px;
     }
 
     .buttons-grid {
         grid-template-columns: 1fr;
-        gap: 20px; /* Уменьшили gap на мобильных */
-        margin-top: 20px; /* Уменьшаем отступ сверху на мобильных */
+        max-width: 500px;
+        margin: 25px auto 0;
+        gap: 20px;
     }
 
-    .main-btn {
-        padding: 20px; /* Уменьшили padding на мобильных */
+    .title-container {
+        padding-top: 80px;
     }
 
-    .btn-icon {
-        font-size: 2.5rem; /* Уменьшили размер иконок на мобильных */
-        width: 80px;
-        height: 80px;
-        margin-bottom: 15px;
+    .title-container::before {
+        width: 130px;
+        height: 130px;
+        top: -60px;
     }
 
-    .btn-text h3 {
-        font-size: 1.4rem; /* Уменьшили размер заголовков на мобильных */
-    }
-
-    .btn-text p {
-        font-size: 0.95rem; /* Уменьшили размер текста на мобильных */
+    body::after {
+        opacity: 0.25;
+        top: 65%;
+        width: 140vw;
+        height: 60vh;
     }
 
     .back-btn {
@@ -284,38 +403,136 @@ body {
     }
 
     .container {
-        padding: 50px 15px 5px; /* Уменьшили отступы для мобильных - контент выше */
-        max-height: calc(100vh - 60px); /* Уменьшаем высоту для мобильных */
-        overflow-y: auto; /* Разрешаем прокрутку на мобильных */
+        padding: 40px 15px 20px;
     }
 
-    /* Адаптивность для футера на мобильных */
+    /* Адаптация декораций для планшетов */
+    .leaf-1, .flower-2 {
+        transform: scale(0.8);
+    }
+
+    .leaf-2, .flower-1 {
+        transform: scale(0.7);
+    }
+
+    .leaf-3 {
+        transform: scale(0.6);
+    }
+}
+
+/* ================== */
+/* АДАПТАЦИЯ ДЛЯ БОЛЬШИХ ТЕЛЕФОНОВ (480px - 600px) */
+/* ================== */
+@media (max-width: 600px) {
+    .title {
+        font-size: 2.4rem;
+        line-height: 1.2;
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 35px;
+        line-height: 1.4;
+    }
+
+    .buttons-grid {
+        max-width: 400px;
+    }
+
+    .main-btn {
+        padding: 22px;
+    }
+
+    .btn-icon {
+        font-size: 2.4rem;
+        width: 80px;
+        height: 80px;
+        margin-bottom: 15px;
+    }
+
+    .btn-text h3 {
+        font-size: 1.4rem;
+    }
+
+    .btn-text p {
+        font-size: 0.95rem;
+    }
+
+    .title-container::before {
+        width: 110px;
+        height: 110px;
+        top: -50px;
+    }
+
+    body::after {
+        opacity: 0.2;
+        top: 68%;
+        width: 130vw;
+        height: 50vh;
+    }
+
     .footer {
         padding: 30px 0 20px;
     }
 
     .footer::before {
-        top: 20px; /* Полоска ниже на мобильных */
+        top: 25px;
     }
 
     .footer p {
-        margin-top: 25px; /* Текст ниже на мобильных */
-        font-size: 1.1rem; /* Чуть меньше шрифт на мобильных */
+        margin-top: 25px;
+        font-size: 1.1rem;
+    }
+
+    /* Уменьшаем декорации для телефонов */
+    .decoration {
+        transform: scale(0.6) !important;
+    }
+
+    .leaf-1 {
+        left: 2%;
+        top: 5%;
+    }
+
+    .leaf-2 {
+        right: 2%;
+        bottom: 15%;
+    }
+
+    .flower-1 {
+        left: 3%;
+        bottom: 25%;
     }
 }
 
+/* ================== */
+/* АДАПТАЦИЯ ДЛЯ СРЕДНИХ ТЕЛЕФОНОВ (375px - 480px) */
+/* ================== */
 @media (max-width: 480px) {
     .title {
-        font-size: 2.5rem;
+        font-size: 2.1rem;
+        margin-bottom: 10px;
     }
 
     .subtitle {
-        font-size: 1.1rem;
-        margin-bottom: 35px; /* Еще меньше отступ на маленьких экранах */
+        font-size: 1rem;
+        margin-bottom: 30px;
+        padding: 0 10px;
+    }
+
+    .divider {
+        width: 140px;
+    }
+
+    .buttons-grid {
+        max-width: 100%;
+        gap: 16px;
+        margin-top: 20px;
     }
 
     .main-btn {
-        padding: 18px;
+        padding: 20px;
+        border-radius: 16px;
     }
 
     .btn-icon {
@@ -333,13 +550,26 @@ body {
         font-size: 0.9rem;
     }
 
+    .title-container::before {
+        width: 90px;
+        height: 90px;
+        top: -40px;
+    }
+
+    body::after {
+        opacity: 0.15;
+        top: 70%;
+        width: 120vw;
+        height: 45vh;
+    }
+
     .back-btn {
         padding: 8px 14px;
         font-size: 1rem;
     }
 
     .back-btn span {
-        display: none;
+        display: inline; /* Оставляем текст на телефонах */
     }
 
     .back-btn i {
@@ -347,102 +577,165 @@ body {
     }
 
     .footer p {
-        font-size: 1rem; /* Еще меньше шрифт на очень маленьких экранах */
+        font-size: 1rem;
     }
 
-    /* Скрываем некоторые декорации на очень маленьких экранах */
-    .leaf-1, .flower-2 {
+    /* Прячем некоторые декорации на очень маленьких экранах */
+    .leaf-3 {
         display: none;
     }
+}
 
-    .container {
-        padding: 40px 15px 5px; /* Еще меньше отступы на маленьких экранах */
-        max-height: calc(100vh - 50px); /* Еще меньше высота для маленьких экранов */
-        overflow-y: auto; /* Разрешаем прокрутку на маленьких экранах */
+/* ================== */
+/* АДАПТАЦИЯ ДЛЯ МАЛЕНЬКИХ ТЕЛЕФОНОВ (до 375px) */
+/* ================== */
+@media (max-width: 375px) {
+    .title {
+        font-size: 1.9rem;
     }
-}
 
-/* ================== */
-/* ЛОГОТИП В ШАПКЕ */
-/* ================== */
-.title-container {
-    position: relative;
-    padding-top: 80px; /* Отступ сверху для логотипа */
-}
+    .subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 25px;
+    }
 
-.title-container::before {
-    content: '';
-    position: absolute;
-    top: -130px; /* Поднимаем логотип над заголовком */
-    left: 50%;
-    transform: translateX(-50%);
-    width: 350px; /* Ширина логотипа */
-    height: 350px; /* Высота логотипа */
-    background: url('../img/log.png') center/contain no-repeat;
-    z-index: 2;
-    filter: drop-shadow(0 4px 8px rgba(107, 140, 107, 0.2));
-}
+    .main-btn {
+        padding: 18px;
+    }
 
-/* ================== */
-/* ФОНОВАЯ КАРТИНКА */
-/* ================== */
-body::after {
-    content: '';
-    position: fixed;
-    top: 61%; /* Сдвигаем вверх-вниз: чем меньше значение, тем выше */
-    left: 50%;
-    width: 160vw; /* Ширина: увеличиваем для большего размера */
-    height: 80vh; /* Высота: увеличиваем для большего размера */
-    background: url('../img/pict.png') center/contain no-repeat;
-    pointer-events: none;
-    z-index: -1;
-    transform: translate(-50%, -50%);
-    opacity: 0.46; /* Прозрачность: от 0 (полностью прозрачно) до 1 (непрозрачно) */
-    /*
-    Дополнительные настройки:
+    .btn-icon {
+        font-size: 2rem;
+        width: 65px;
+        height: 65px;
+    }
 
-    Для изменения размера:
-    - width: 200vw; height: 100vh; (увеличить)
-    - width: 100vw; height: 50vh; (уменьшить)
+    .btn-text h3 {
+        font-size: 1.2rem;
+    }
 
-    Для позиционирования:
-    - top: 50%; (по центру по вертикали)
-    - top: 70%; (ниже)
-    - top: 40%; (выше)
-
-    Для прозрачности:
-    - opacity: 0.1; (более прозрачно)
-    - opacity: 0.5; (менее прозрачно)
-    */
-}
-
-/* Адаптивность для фоновой картинки */
-@media (max-width: 768px) {
-    body::after {
-        top: 65%; /* Сдвигаем ниже на мобильных */
-        width: 140vw;
-        height: 60vh;
-        opacity: 0.2; /* Делаем более прозрачной на мобильных */
+    .btn-text p {
+        font-size: 0.85rem;
     }
 
     .title-container::before {
-        width: 90px;
-        height: 90px;
-        top: -30px;
+        width: 80px;
+        height: 80px;
+        top: -35px;
+    }
+
+    body::after {
+        opacity: 0.12;
+        top: 72%;
+        width: 110vw;
+        height: 40vh;
+    }
+
+    .back-btn span {
+        font-size: 0.9rem;
+    }
+
+    /* Прячем больше декораций на очень маленьких экранах */
+    .flower-2 {
+        display: none;
     }
 }
 
-@media (max-width: 480px) {
+/* ================== */
+/* АДАПТАЦИЯ ДЛЯ ОЧЕНЬ ВЫСОКИХ ЭКРАНОВ (высота больше 900px) */
+/* ================== */
+@media (min-height: 900px) and (max-width: 768px) {
+    .title-container {
+        padding-top: 120px;
+    }
+
+    .title-container::before {
+        width: 150px;
+        height: 150px;
+        top: -80px;
+    }
+
+    .buttons-grid {
+        margin-top: 40px;
+    }
+
     body::after {
-        top: 68%;
-        width: 120vw;
-        height: 50vh;
-        opacity: 0.15;
+        opacity: 0.3;
+    }
+}
+
+/* ================== */
+/* АДАПТАЦИЯ ДЛЯ ГОРИЗОНТАЛЬНОЙ ОРИЕНТАЦИИ ТЕЛЕФОНОВ */
+/* ================== */
+@media (max-height: 500px) and (orientation: landscape) {
+    .container {
+        padding-top: 20px;
+    }
+
+    .title-container {
+        padding-top: 60px;
+        margin-bottom: 20px;
+    }
+
+    .title {
+        font-size: 2rem;
     }
 
     .title-container::before {
         width: 70px;
         height: 70px;
-        top: -25px;
+        top: -30px;
+    }
+
+    .buttons-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-top: 15px;
+    }
+
+    .main-btn {
+        padding: 15px;
+    }
+
+    .btn-icon {
+        font-size: 1.8rem;
+        width: 55px;
+        height: 55px;
+        margin-bottom: 10px;
+    }
+
+    body::after {
+        opacity: 0.1;
+        top: 55%;
+    }
+}
+
+/* ================== */
+/* ДОПОЛНИТЕЛЬНАЯ АДАПТАЦИЯ ДЛЯ ОЧЕНЬ ШИРОКИХ ЭКРАНОВ */
+/* ================== */
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1400px;
+    }
+
+    .title {
+        font-size: 4.2rem;
+    }
+
+    .subtitle {
+        font-size: 1.6rem;
+    }
+
+    .buttons-grid {
+        gap: 40px;
+    }
+
+    .main-btn {
+        padding: 30px;
+    }
+
+    .title-container::before {
+        width: 220px;
+        height: 220px;
+        top: -100px;
     }
 }
