@@ -1,0 +1,633 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новогоднее волшебство | Nitochka</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #eef5ff 0%, #e6edf7 100%);
+            color: #415C83;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        /* Логотип Nitochka */
+        .logo-container {
+            text-align: center;
+            padding-top: 90px; /* УВЕЛИЧИЛ до 90px - опустил ниже */
+            margin-bottom: 30px; /* Увеличил отступ снизу */
+            position: relative;
+            z-index: 100;
+        }
+
+        .site-logo {
+            display: inline-block;
+            width: 380px; /* УВЕЛИЧИЛ ширину */
+            height: 150px; /* УВЕЛИЧИЛ высоту */
+            object-fit: contain;
+            filter: drop-shadow(0 4px 12px rgba(65, 92, 131, 0.2));
+            margin-top: 20px; /* Добавил отступ сверху для логотипа */
+        }
+
+        /* Снежинки */
+        .snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #7A9BD4;
+            font-size: 12px;
+            opacity: 0.7;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Шапка */
+        .header {
+            position: relative;
+            padding: 30px 20px 15px; /* Увеличьте первое значение (верхний padding) */
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px; /* Добавил отступ снизу для шапки */
+        }
+
+        .home-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: rgba(122, 155, 212, 0.2);
+            color: #415C83;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 0.8px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(122, 155, 212, 0.5);
+            box-shadow: 0 4px 15px rgba(65, 92, 131, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .home-button:hover {
+            background: rgba(122, 155, 212, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(65, 92, 131, 0.18);
+            color: #223450;
+        }
+
+        .home-button i {
+            font-size: 1.1rem;
+        }
+
+        /* Основной контент */
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .container {
+            background: rgba(234, 242, 255, 0.85);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(65, 92, 131, 0.12);
+            border: 1px solid rgba(139, 168, 212, 0.3);
+            backdrop-filter: blur(10px);
+            margin-top: 10px; /* Уменьшил отступ сверху контейнера */
+        }
+
+        /* Заголовок */
+        .title-section {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .title-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #7A9BD4, transparent);
+            border-radius: 2px;
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 500;
+            color: #415C83;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(65, 92, 131, 0.15);
+        }
+
+        .subtitle {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.4rem;
+            color: #5A7CB0;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Галерея */
+        .gallery-section {
+            margin-bottom: 50px;
+        }
+
+        .gallery-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: #415C83;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 500;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .gallery-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #7A9BD4, transparent);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            background: rgba(245, 249, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(139, 168, 212, 0.4);
+            box-shadow: 0 6px 20px rgba(65, 92, 131, 0.08);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(65, 92, 131, 0.15);
+        }
+
+        .image-container {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.05);
+        }
+
+        .image-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 25px;
+            background: rgba(122, 155, 212, 0.2);
+            color: #415C83;
+            border-radius: 20px;
+            text-decoration: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(122, 155, 212, 0.5);
+            margin-top: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .download-btn:hover {
+            background: rgba(122, 155, 212, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(65, 92, 131, 0.12);
+        }
+
+        /* Информационный блок */
+        .info-section {
+            background: rgba(122, 155, 212, 0.15);
+            border-radius: 20px;
+            padding: 35px;
+            margin: 40px 0;
+            border: 1px solid rgba(122, 155, 212, 0.4);
+            box-shadow: 0 8px 25px rgba(65, 92, 131, 0.08);
+            backdrop-filter: blur(5px);
+        }
+
+        .info-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #415C83;
+            margin-bottom: 20px;
+            font-weight: 500;
+            position: relative;
+            display: inline-block;
+        }
+
+        .info-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #7A9BD4, transparent);
+        }
+
+        .info-text {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.3rem;
+            color: #5A7CB0;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .highlight {
+            color: #415C83;
+            font-weight: 600;
+        }
+
+        /* Кнопка создания схемы */
+        .action-section {
+            text-align: center;
+            margin: 50px 0 30px;
+        }
+
+        .create-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 45px;
+            background: linear-gradient(135deg, #7A9BD4 0%, #5A7CB0 100%);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(90, 124, 176, 0.6);
+            box-shadow: 0 8px 25px rgba(65, 92, 131, 0.2);
+        }
+
+        .create-btn:hover {
+            background: linear-gradient(135deg, #5A7CB0 0%, #415C83 100%);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(65, 92, 131, 0.3);
+        }
+
+        .create-btn i {
+            font-size: 1.4rem;
+        }
+
+        /* Декоративные элементы */
+        .decoration {
+            position: absolute;
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .dec-1 {
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, #7A9BD4, transparent 70%);
+            border-radius: 50%;
+            top: 10%;
+            left: 5%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .dec-2 {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #5A7CB0, transparent 70%);
+            border-radius: 50%;
+            bottom: 15%;
+            right: 8%;
+            animation: float 25s infinite ease-in-out reverse;
+        }
+
+        .dec-3 {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #415C83, transparent 70%);
+            border-radius: 50%;
+            top: 40%;
+            right: 12%;
+            animation: float 18s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        /* Подвал */
+        .footer {
+            text-align: center;
+            padding: 25px;
+            background: rgba(122, 155, 212, 0.1);
+            border-top: 1px solid rgba(122, 155, 212, 0.3);
+            margin-top: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer p {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.1rem;
+            color: #5A7CB0;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .logo-container {
+                padding-top: 70px; /* Увеличил для мобильных */
+            }
+
+            .site-logo {
+                width: 320px; /* Уменьшил, но все еще больше чем было */
+                height: 130px;
+                margin-top: 15px;
+            }
+
+            .main-title {
+                font-size: 2.8rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 25px;
+            }
+
+            .create-btn {
+                padding: 15px 35px;
+                font-size: 1.3rem;
+            }
+
+            .info-text {
+                font-size: 1.2rem;
+            }
+
+            body {
+                background: linear-gradient(135deg, #ecf2ff 0%, #e4ebf5 100%);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-container {
+                padding-top: 60px; /* Увеличил для маленьких экранов */
+            }
+
+            .site-logo {
+                width: 280px; /* Все еще больше чем было (было 200px) */
+                height: 110px; /* Все еще больше чем было (было 80px) */
+                margin-top: 10px;
+            }
+
+            .main-title {
+                font-size: 2.2rem;
+            }
+
+            .header {
+                padding: 12px 15px;
+            }
+
+            .home-button {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+
+            .gallery-title {
+                font-size: 1.8rem;
+            }
+
+            .create-btn {
+                padding: 12px 25px;
+                font-size: 1.2rem;
+            }
+
+            .footer p {
+                font-size: 1rem;
+            }
+
+            body {
+                background: linear-gradient(135deg, #eaf0ff 0%, #e2e9f3 100%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Декоративные элементы -->
+    <div class="decoration dec-1"></div>
+    <div class="decoration dec-2"></div>
+    <div class="decoration dec-3"></div>
+
+    <!-- Снежинки -->
+    <div class="snowflakes" id="snowflakes"></div>
+
+
+
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="container">
+            <a href="{% url 'first' %}" class="home-button">
+                <i class="fas fa-home"></i>
+                <span>На главную</span>
+            </a>
+             <div class="logo-container">
+                 <img src="{% static 'news/img/logotip.png' %}" alt="Nitochka Logo" class="site-logo">
+             </div>
+            <section class="title-section">
+                <h1 class="main-title">Создайте атмосферу праздника своими руками</h1>
+                <p class="subtitle">Порадуйте творчеством себя и своих близких</p>
+            </section>
+
+            <!-- Галерея картинок -->
+            <section class="gallery-section">
+                <h2 class="gallery-title">Новогодние картинки для вдохновения</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <div class="image-container">
+                            <img src="{% static 'news/img/im1.jpg' %}" alt="Новогодняя картинка 1" class="gallery-img">
+                        </div>
+                        <div class="image-info">
+                            <a href="{% static 'news/img/im1.jpg' %}" download="новогодняя_картинка_1.jpg" class="download-btn">
+                                <i class="fas fa-download"></i>
+                                <span>Скачать</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-container">
+                            <img src="{% static 'news/img/im3.jpg' %}" alt="Новогодняя картинка 2" class="gallery-img">
+                        </div>
+                        <div class="image-info">
+                            <a href="{% static 'news/img/im3.jpg' %}" download="новогодняя_картинка_2.jpg" class="download-btn">
+                                <i class="fas fa-download"></i>
+                                <span>Скачать</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-container">
+                            <img src="{% static 'news/img/im2.jpg' %}" alt="Новогодняя картинка 3" class="gallery-img">
+                        </div>
+                        <div class="image-info">
+                            <a href="{% static 'news/img/im2.jpg' %}" download="новогодняя_картинка_3.jpg" class="download-btn">
+                                <i class="fas fa-download"></i>
+                                <span>Скачать</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Информационный блок -->
+            <section class="info-section">
+                <h2 class="info-title">Превратите праздничные мотивы в искусство</h2>
+                <p class="info-text">
+                    Воспользуйтесь нашим сайтом, чтобы превратить эти новогодние картинки в схемы для вышивания.
+                    Вы сможете заняться творчеством на новогодних каникулах или создать уникальный подарок близким своими руками.
+                </p>
+                <p class="info-text">
+                    Для этого зайдите в раздел <span class="highlight">"Схемы вышивки"</span> и выберите подходящие вам параметры.
+                    Настройте сложность, размер и цветовую гамму будущей вышивки, чтобы создать идеальное произведение искусства.
+                </p>
+            </section>
+
+            <!-- Кнопка создания схемы -->
+            <section class="action-section">
+                <a href="{% url 'patterns' %}" class="create-btn">
+                    <i class="fas fa-magic"></i>
+                    <span>Создать схему</span>
+                </a>
+            </section>
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <p>© 2025 Nitochka · Искусство создания прекрасного</p>
+    </footer>
+
+    <script>
+        // Создание снежинок
+        function createSnowflakes() {
+            const snowflakesContainer = document.getElementById('snowflakes');
+            const snowflakeCount = 40;
+
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.innerHTML = '❄';
+
+                // Случайные параметры
+                const size = Math.random() * 8 + 8; // 8-16px
+                const left = Math.random() * 100;
+                const animationDuration = Math.random() * 10 + 10; // 10-20s
+                const animationDelay = Math.random() * 5;
+                const opacity = Math.random() * 0.5 + 0.3; // 0.3-0.8
+
+                snowflake.style.left = left + 'vw';
+                snowflake.style.fontSize = size + 'px';
+                snowflake.style.animationDuration = animationDuration + 's';
+                snowflake.style.animationDelay = animationDelay + 's';
+                snowflake.style.opacity = opacity;
+
+                snowflakesContainer.appendChild(snowflake);
+            }
+        }
+
+        // Запуск анимации снежинок
+        document.addEventListener('DOMContentLoaded', createSnowflakes);
+    </script>
+</body>
+</html>

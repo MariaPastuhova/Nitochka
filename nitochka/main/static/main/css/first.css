@@ -5,14 +5,35 @@
     box-sizing: border-box;
 }
 
+html, body {
+    overflow: hidden; /* Убираем прокрутку */
+    height: 100%; /* Фиксируем высоту */
+}
+
 body {
     font-family: 'Cormorant Garamond', serif;
     background: linear-gradient(135deg, #fef9f3 0%, #f7f1e9 100%);
     color: #5d4037;
-    min-height: 100vh;
+    height: 100vh; /* Фиксированная высота вместо min-height */
     display: flex;
     flex-direction: column;
+    position: relative;
+    overflow: hidden; /* Отключаем скролл */
 }
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('/static/main/img/pic.png') repeat;
+    background-size: 300px auto;
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: -1;
+}
+
 
 /* Шапка */
 .header {
@@ -95,7 +116,9 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 100px 20px 80px;
+    padding: 100px 20px 40px; /* Уменьшен нижний отступ с 80px до 40px */
+    position: relative;
+    z-index: 1;
 }
 
 .container {
@@ -107,7 +130,7 @@ body {
 
 .title-container {
     text-align: center;
-    margin-bottom: 60px;
+    margin-bottom: 40px; /* Уменьшено с 60px */
 }
 
 .title {
@@ -235,21 +258,23 @@ body {
     font-weight: 300;
 }
 
-/* Подвал */
+/* Подвал - компактный и выше */
 .footer {
     text-align: center;
-    padding: 25px 20px;
+    padding: 4px 20px; /* Уменьшено с 25px */
     background: rgba(232, 216, 197, 0.2);
     border-top: 1px solid rgba(212, 184, 167, 0.3);
     margin-top: auto;
+    flex-shrink: 0; /* Не дает сжиматься */
 }
 
 .footer p {
     font-family: 'EB Garamond', serif;
-    font-size: 1rem;
+    font-size: 0.9rem; /* Уменьшено с 1rem */
     color: #8b7355;
     font-weight: 300;
     letter-spacing: 0.5px;
+    margin: 0;
 }
 
 /* Адаптивность */
@@ -284,6 +309,15 @@ body {
     .btn-text p {
         font-size: 1rem;
     }
+
+    .main-content {
+        padding: 90px 20px 35px;
+        max-height: calc(100vh - 120px);
+    }
+
+    .footer {
+        padding: 10px 20px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -303,6 +337,19 @@ body {
         width: 36px;
         height: 36px;
         font-size: 14px;
+    }
+
+    .main-content {
+        padding: 80px 15px 30px;
+        max-height: calc(100vh - 110px);
+    }
+
+    .footer {
+        padding: 8px 15px;
+    }
+
+    .footer p {
+        font-size: 0.8rem;
     }
 }
 
@@ -452,7 +499,7 @@ body {
 .kids-button-container {
     display: flex;
     justify-content: center;
-    margin-top: 30px;
+    margin-top: 25px; /* Уменьшено с 30px */
     max-width: 500px;
     margin-left: auto;
     margin-right: auto;
@@ -573,7 +620,7 @@ body {
 @media (max-width: 768px) {
     .kids-button-container {
         max-width: 400px;
-        margin-top: 25px;
+        margin-top: 20px; /* Уменьшено с 25px */
     }
 
     .compact-btn {
@@ -636,7 +683,7 @@ body {
 /* Убедимся, что все помещается на экране */
 @media (max-height: 700px) {
     .kids-button-container {
-        margin-top: 20px;
+        margin-top: 15px;
     }
 
     .compact-btn {
@@ -652,4 +699,198 @@ body {
     .compact-btn-title {
         font-size: 1.1rem;
     }
+}
+
+/* Обновляем стили шапки для размещения двух блоков кнопок */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* Изменили с center на flex-start */
+    height: 120px; /* Добавили высоту для header */
+}
+
+/* Стили для кнопки Актуально сейчас в левом углу */
+.current-button {
+    position: relative;
+    top: 45px; /* Опускаем кнопку ниже */
+    left: 0;
+    z-index: 1001;
+}
+
+.btn-current {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #f5e9dc 0%, #e8d8c5 100%);
+    color: #7d6b58;
+    border-radius: 30px;
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    transition: all 0.3s ease;
+    min-width: 160px;
+    height: 50px;
+    border: 1px solid #e8d8c5;
+    box-shadow: 0 4px 15px rgba(93, 64, 55, 0.12);
+}
+
+.btn-current:hover {
+    background: linear-gradient(135deg, #e8d8c5 0%, #d4c4b4 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(93, 64, 55, 0.18);
+    color: #5d4037;
+}
+
+.btn-current i {
+    font-size: 1.1rem;
+    color: #8b7355;
+}
+
+/* Стили для логотипа */
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px; /* Уменьшено с 20px */
+}
+
+.site-logo {
+    max-width: 300px; /* Уменьшено с 350px */
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(2px 2px 4px rgba(139, 115, 85, 0.1));
+}
+
+/* Основной контент должен учитывать высоту header */
+.main-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 130px 20px 40px; /* Уменьшен верхний отступ с 140px до 130px */
+    position: relative;
+    z-index: 1;
+}
+
+/* Адаптивность для логотипа */
+@media (max-width: 768px) {
+    .site-logo {
+        max-width: 250px; /* Уменьшено с 280px */
+    }
+}
+
+@media (max-width: 480px) {
+    .site-logo {
+        max-width: 200px; /* Уменьшено с 220px */
+    }
+}
+
+/* Адаптивность для кнопки Актуально сейчас */
+@media (max-width: 768px) {
+    .header {
+        height: 100px; /* Уменьшено с 110px */
+        padding: 15px;
+    }
+
+    .current-button {
+        top: 40px; /* Уменьшено с 50px */
+    }
+
+    .btn-current {
+        padding: 10px 18px;
+        min-width: 140px;
+        height: 45px;
+        font-size: 1.1rem;
+        gap: 8px;
+    }
+
+    .main-content {
+        padding: 110px 20px 35px; /* Адаптировано */
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        height: 90px; /* Уменьшено с 100px */
+        padding: 10px;
+    }
+
+    .current-button {
+        top: 35px; /* Уменьшено с 45px */
+    }
+
+    .btn-current {
+        padding: 8px 14px;
+        min-width: 120px;
+        height: 40px;
+        font-size: 1rem;
+        gap: 6px;
+    }
+
+    .btn-current i {
+        font-size: 0.9rem;
+    }
+
+    .main-content {
+        padding: 100px 15px 30px; /* Адаптировано */
+    }
+}
+
+/* Если нужно, чтобы Auth кнопки всегда были справа */
+.auth-buttons {
+    margin-left: auto;
+    align-self: flex-start; /* Выравниваем кнопки авторизации по верху */
+    margin-top: 20px; /* Добавляем отступ сверху */
+}
+
+/* Адаптивность для кнопок авторизации */
+@media (max-width: 768px) {
+    .auth-buttons {
+        margin-top: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-buttons {
+        margin-top: 10px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 61%;
+    left: 50%;
+    width: 160vw; /* Ширина 80% от ширины экрана */
+    height: 80vh; /* Высота 40% от высоты экрана */
+    background: url('/static/main/img/pic_u.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: -1;
+    transform: translate(-50%, -50%);
+    opacity: 0.3;
 }

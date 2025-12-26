@@ -11,9 +11,16 @@
 </head>
 <body>
     <header class="header">
+        <!-- Кнопка Актуально сейчас слева -->
+        <div class="current-button">
+            <a href="{% url 'current' %}" class="btn-current" title="Актуально сейчас">
+                <i class="fas fa-star"></i>
+                <span class="btn-text">Актуально сейчас</span>
+            </a>
+        </div>
         <div class="auth-buttons">
             {% if user.is_authenticated %}
-                <a href="{% url 'profile' %}" class="btn-auth profile-btn" title="Профиль">
+                <a href="#" class="btn-auth profile-btn" title="Профиль">
                     <i class="fas fa-user"></i>
                     <span class="btn-text">Профиль</span>
                 </a>
