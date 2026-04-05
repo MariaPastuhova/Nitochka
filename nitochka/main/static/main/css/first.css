@@ -1020,3 +1020,193 @@ body::after {
         padding: 8px 12px;
     }
 }
+
+
+/* Кнопка Советы нейросети */
+.neuro-button {
+    position: relative;
+    top: 45px;
+    left: 20px; /* Небольшой отступ от кнопки Актуально сейчас */
+    z-index: 1001;
+}
+
+.btn-neuro {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #d9c5b0 0%, #c7b09b 100%);
+    color: #4a3a2e;
+    border-radius: 30px;
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    transition: all 0.3s ease;
+    min-width: 180px;
+    height: 50px;
+    border: 1px solid #b89f8a;
+    box-shadow: 0 4px 15px rgba(93, 64, 55, 0.15);
+}
+
+.btn-neuro:hover {
+    background: linear-gradient(135deg, #c7b09b 0%, #b89f8a 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(93, 64, 55, 0.25);
+    color: #3a2e24;
+}
+
+.btn-neuro i {
+    font-size: 1.2rem;
+    color: #5d4037;
+}
+
+/* Адаптивность для планшетов (1024px - 769px) */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .neuro-button {
+        top: 40px;
+        left: 15px;
+    }
+
+    .btn-neuro {
+        padding: 10px 20px;
+        min-width: 160px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+}
+
+/* Адаптивность для планшетов (768px - 481px) */
+@media (max-width: 768px) {
+    .neuro-button {
+        position: static;
+        order: 2;
+        width: 100%;
+        text-align: center;
+        margin-top: 5px;
+        margin-bottom: 5px;
+        left: 0;
+        top: 0;
+    }
+
+    .btn-neuro {
+        display: inline-flex;
+        min-width: 180px;
+        height: 42px;
+        font-size: 1rem;
+        padding: 10px 20px;
+        justify-content: center;
+    }
+
+    /* Обновляем порядок элементов в header */
+    .header {
+        flex-wrap: wrap;
+        justify-content: center;
+        height: auto;
+        min-height: 160px;
+        padding: 15px 12px;
+    }
+
+    .current-button {
+        order: 1;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 5px;
+    }
+
+    .btn-current {
+        display: inline-flex;
+    }
+
+    .auth-buttons {
+        order: 3;
+        margin-top: 5px;
+        justify-content: center;
+    }
+}
+
+/* Адаптивность для мобильных (480px - 320px) */
+@media (max-width: 480px) {
+    .btn-neuro {
+        min-width: 160px;
+        height: 38px;
+        font-size: 0.9rem;
+        padding: 8px 16px;
+        gap: 5px;
+    }
+
+    .btn-neuro i {
+        font-size: 0.9rem;
+    }
+
+    .header {
+        min-height: 150px;
+        padding: 12px 10px;
+    }
+
+    .btn-current {
+        min-width: 160px;
+        height: 38px;
+        font-size: 0.9rem;
+    }
+
+    .auth-buttons {
+        gap: 8px;
+    }
+
+    .btn-auth {
+        padding: 6px 12px;
+        min-width: 85px;
+        height: 36px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Очень маленькие телефоны (менее 320px) */
+@media (max-width: 320px) {
+    .btn-neuro {
+        min-width: 140px;
+        font-size: 0.8rem;
+    }
+
+    .btn-neuro i {
+        font-size: 0.8rem;
+    }
+}
+
+/* Ландшафтная ориентация для мобильных */
+@media (max-height: 500px) and (orientation: landscape) {
+    .neuro-button {
+        top: 25px;
+        left: 10px;
+    }
+
+    .btn-neuro {
+        height: 35px;
+        padding: 6px 12px;
+        font-size: 0.9rem;
+        min-width: 150px;
+    }
+
+    .header {
+        min-height: 70px;
+    }
+}
+
+/* Анимация пульсации для кнопки нейросети */
+@keyframes neuro-pulse {
+    0% {
+        box-shadow: 0 4px 15px rgba(93, 64, 55, 0.15);
+    }
+    50% {
+        box-shadow: 0 8px 25px rgba(93, 64, 55, 0.3);
+    }
+    100% {
+        box-shadow: 0 4px 15px rgba(93, 64, 55, 0.15);
+    }
+}
+
+.btn-neuro {
+    animation: neuro-pulse 3s infinite ease-in-out;
+}
