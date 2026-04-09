@@ -30,6 +30,8 @@ SECRET_KEY = 'django-insecure-uj1jl5b3aptg@ayw+x*!&95&#8ryn!5+#5св4+bh=8-1*+$=
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
+LOGIN_URL = 'login'
+
 ALLOWED_HOSTS = []
 
 
@@ -41,6 +43,7 @@ INSTALLED_APPS = [
     'users',
     'main',
     'sewing',
+    'dressmaking',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',

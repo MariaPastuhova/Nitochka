@@ -24,4 +24,5 @@ urlpatterns = [
     path('kids/', include('kids.urls')),
     path('news/', include('news.urls')),
     path('sewing/', include('sewing.urls')),
+    path('dressmaking/', include('dressmaking.urls')),
 ]

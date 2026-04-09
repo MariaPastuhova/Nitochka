@@ -33,19 +33,19 @@
         /* Логотип Nitochka */
         .logo-container {
             text-align: center;
-            padding-top: 90px; /* УВЕЛИЧИЛ до 90px - опустил ниже */
-            margin-bottom: 30px; /* Увеличил отступ снизу */
+            padding-top: 20px;
+            margin-bottom: 5px;
             position: relative;
             z-index: 100;
         }
 
         .site-logo {
             display: inline-block;
-            width: 380px; /* УВЕЛИЧИЛ ширину */
-            height: 150px; /* УВЕЛИЧИЛ высоту */
+            width: 380px;
+            height: 150px;
             object-fit: contain;
             filter: drop-shadow(0 4px 12px rgba(65, 92, 131, 0.2));
-            margin-top: 20px; /* Добавил отступ сверху для логотипа */
+            margin-top: 0; /* Убрал отступ сверху */
         }
 
         /* Снежинки */
@@ -77,12 +77,12 @@
         /* Шапка */
         .header {
             position: relative;
-            padding: 30px 20px 15px; /* Увеличьте первое значение (верхний padding) */
+            padding: 30px 20px 15px;
             z-index: 100;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 10px; /* Добавил отступ снизу для шапки */
+            margin-bottom: 10px;
         }
 
         .home-button {
@@ -133,14 +133,14 @@
             box-shadow: 0 10px 40px rgba(65, 92, 131, 0.12);
             border: 1px solid rgba(139, 168, 212, 0.3);
             backdrop-filter: blur(10px);
-            margin-top: 10px; /* Уменьшил отступ сверху контейнера */
+            margin-top: 10px;
         }
 
         /* Заголовок */
         .title-section {
             text-align: center;
             margin-bottom: 40px;
-            padding: 20px;
+            padding: 5px;
             position: relative;
         }
 
@@ -419,13 +419,13 @@
         /* Адаптивность */
         @media (max-width: 768px) {
             .logo-container {
-                padding-top: 70px; /* Увеличил для мобильных */
+                padding-top: 15px; /* Уменьшено для мобильных */
             }
 
             .site-logo {
-                width: 320px; /* Уменьшил, но все еще больше чем было */
+                width: 320px;
                 height: 130px;
-                margin-top: 15px;
+                margin-top: 0;
             }
 
             .main-title {
@@ -460,13 +460,14 @@
 
         @media (max-width: 480px) {
             .logo-container {
-                padding-top: 60px; /* Увеличил для маленьких экранов */
+                padding-top: 10px; /* Уменьшено для маленьких экранов */
+                margin-bottom: 10px; /* Уменьшено для маленьких экранов */
             }
 
             .site-logo {
-                width: 280px; /* Все еще больше чем было (было 200px) */
-                height: 110px; /* Все еще больше чем было (было 80px) */
-                margin-top: 10px;
+                width: 280px;
+                height: 110px;
+                margin-top: 0;
             }
 
             .main-title {
@@ -507,12 +508,6 @@
     <div class="decoration dec-2"></div>
     <div class="decoration dec-3"></div>
 
-    <!-- Снежинки -->
-    <div class="snowflakes" id="snowflakes"></div>
-
-
-
-
     <!-- Основной контент -->
     <main class="main-content">
         <div class="container">
@@ -530,14 +525,14 @@
 
             <!-- Галерея картинок -->
             <section class="gallery-section">
-                <h2 class="gallery-title">Новогодние картинки для вдохновения</h2>
+                <h2 class="gallery-title">Пасхальные картинки для вдохновения</h2>
                 <div class="gallery-grid">
                     <div class="gallery-item">
                         <div class="image-container">
-                            <img src="{% static 'news/img/im1.jpg' %}" alt="Новогодняя картинка 1" class="gallery-img">
+                            <img src="{% static 'news/img/im1.jpg' %}" alt="Пасхальная картинка 1" class="gallery-img">
                         </div>
                         <div class="image-info">
-                            <a href="{% static 'news/img/im1.jpg' %}" download="новогодняя_картинка_1.jpg" class="download-btn">
+                            <a href="{% static 'news/img/im1.jpg' %}" download="Пасхальная_картинка_1.jpg" class="download-btn">
                                 <i class="fas fa-download"></i>
                                 <span>Скачать</span>
                             </a>
@@ -546,10 +541,10 @@
 
                     <div class="gallery-item">
                         <div class="image-container">
-                            <img src="{% static 'news/img/im3.jpg' %}" alt="Новогодняя картинка 2" class="gallery-img">
+                            <img src="{% static 'news/img/im3.jpg' %}" alt="Пасхальная картинка 2" class="gallery-img">
                         </div>
                         <div class="image-info">
-                            <a href="{% static 'news/img/im3.jpg' %}" download="новогодняя_картинка_2.jpg" class="download-btn">
+                            <a href="{% static 'news/img/im3.jpg' %}" download="Пасхальная_картинка_2.jpg" class="download-btn">
                                 <i class="fas fa-download"></i>
                                 <span>Скачать</span>
                             </a>
@@ -558,10 +553,10 @@
 
                     <div class="gallery-item">
                         <div class="image-container">
-                            <img src="{% static 'news/img/im2.jpg' %}" alt="Новогодняя картинка 3" class="gallery-img">
+                            <img src="{% static 'news/img/im2.jpg' %}" alt="Пасхальная картинка 3" class="gallery-img">
                         </div>
                         <div class="image-info">
-                            <a href="{% static 'news/img/im2.jpg' %}" download="новогодняя_картинка_3.jpg" class="download-btn">
+                            <a href="{% static 'news/img/im2.jpg' %}" download="Пасхальная_картинка_3.jpg" class="download-btn">
                                 <i class="fas fa-download"></i>
                                 <span>Скачать</span>
                             </a>
@@ -595,7 +590,7 @@
 
     <!-- Подвал -->
     <footer class="footer">
-        <p>© 2025 Nitochka · Искусство создания прекрасного</p>
+        <p>© 2026 Ниточка · Искусство создания прекрасного</p>
     </footer>
 
     <script>

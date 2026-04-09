@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Мои мерки - Dressmaking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=EB+Garamond:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        @media (min-width: 1025px) {
+            html, body {
+                overflow: hidden;
+            }
+            body {
+                min-height: 100vh;
+                overflow: hidden;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            html, body {
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+            body {
+                min-height: 100%;
+                overflow-y: auto;
+            }
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #fef9f3 0%, #f7f1e9 100%);
+            color: #5d4037;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('/static/main/img/pic.png') repeat;
+            background-size: 300px auto;
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 61%;
+            left: 50%;
+            width: 160vw;
+            height: 80vh;
+            background: url('/static/main/img/pic_u.png');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            pointer-events: none;
+            z-index: -1;
+            transform: translate(-50%, -50%);
+            opacity: 0.3;
+        }
+
+        /* Шапка */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            height: 120px;
+            background: linear-gradient(to bottom, rgba(254, 249, 243, 0.95) 0%, rgba(247, 241, 233, 0.9) 100%);
+            backdrop-filter: blur(5px);
+        }
+
+        .back-button {
+            position: relative;
+            top: 45px;
+            left: 0;
+            z-index: 1001;
+        }
+
+        .btn-back {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #f5e9dc 0%, #e8d8c5 100%);
+            color: #7d6b58;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 0.8px;
+            transition: all 0.3s ease;
+            min-width: 140px;
+            height: 50px;
+            border: 1px solid #e8d8c5;
+            box-shadow: 0 4px 15px rgba(93, 64, 55, 0.12);
+        }
+
+        .btn-back:hover {
+            background: linear-gradient(135deg, #e8d8c5 0%, #d4c4b4 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(93, 64, 55, 0.18);
+            color: #5d4037;
+        }
+
+        .btn-back i {
+            font-size: 1.1rem;
+            color: #8b7355;
+        }
+
+        .auth-buttons {
+            margin-left: auto;
+            align-self: flex-start;
+            margin-top: 20px;
+            display: flex;
+            gap: 20px;
+            padding: 25px;
+        }
+
+        .btn-auth {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 0.8px;
+            transition: all 0.3s ease;
+            min-width: 140px;
+            height: 50px;
+            border: 1px solid transparent;
+            box-shadow: 0 4px 15px rgba(93, 64, 55, 0.12);
+        }
+
+        .btn-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            font-size: 1.2rem;
+        }
+
+        .btn-auth i {
+            font-size: 1.1rem;
+        }
+
+        .profile-btn {
+            background: #f5f0e8;
+            color: #7d6b58;
+            border: 1px solid #e8d8c5;
+        }
+
+        .profile-btn:hover {
+            background: #e8d8c5;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(93, 64, 55, 0.18);
+        }
+
+        .logout-btn {
+            background: #d4b8a7;
+            color: #ffffff;
+            border: 1px solid #c8a992;
+        }
+
+        .logout-btn:hover {
+            background: #c8a992;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(93, 64, 55, 0.18);
+        }
+
+        /* Основной контент */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 130px 20px 40px;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Заголовок */
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 500;
+            color: #5d4037;
+            margin-bottom: 15px;
+        }
+
+        .divider {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4b8a7, transparent);
+            margin: 20px auto;
+        }
+
+        /* Кнопка создания */
+        .create-btn-container {
+            text-align: right;
+            margin-bottom: 30px;
+        }
+
+        .btn-create {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #d4b8a7 0%, #c8a992 100%);
+            color: #ffffff;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(93, 64, 55, 0.12);
+        }
+
+        .btn-create:hover {
+            background: linear-gradient(135deg, #c8a992 0%, #b89f8a 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(93, 64, 55, 0.18);
+        }
+
+        /* Сетка карточек */
+        .measurements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .measurement-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 25px;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 32px rgba(139, 115, 85, 0.08);
+            border: 1px solid rgba(232, 216, 197, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .measurement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(139, 115, 85, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(212, 184, 167, 0.3);
+        }
+
+        .card-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #5d4037;
+        }
+
+        .card-date {
+            font-size: 0.8rem;
+            color: #a1887f;
+            font-family: 'EB Garamond', serif;
+        }
+
+        .measurements-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .measurements-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-family: 'EB Garamond', serif;
+            font-size: 1rem;
+            border-bottom: 1px dashed rgba(212, 184, 167, 0.2);
+        }
+
+        .measurement-label {
+            color: #a1887f;
+            font-weight: 300;
+        }
+
+        .measurement-value {
+            color: #5d4037;
+            font-weight: 500;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-select {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #f5e9dc 0%, #e8d8c5 100%);
+            color: #7d6b58;
+            border-radius: 25px;
+            text-decoration: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-select:hover {
+            background: linear-gradient(135deg, #e8d8c5 0%, #d4c4b4 100%);
+            transform: translateY(-2px);
+        }
+
+        /* Пустое состояние */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(139, 115, 85, 0.08);
+            border: 1px solid rgba(232, 216, 197, 0.3);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #d4b8a7;
+            margin-bottom: 20px;
+        }
+
+        .empty-state p {
+            font-size: 1.2rem;
+            color: #a1887f;
+            margin-bottom: 25px;
+        }
+
+        /* Сообщения */
+        .messages {
+            position: fixed;
+            top: 130px;
+            right: 20px;
+            z-index: 1100;
+        }
+
+        .message {
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-family: 'EB Garamond', serif;
+            font-size: 0.9rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Подвал */
+        .footer {
+            text-align: center;
+            padding: 4px 20px;
+            background: rgba(232, 216, 197, 0.2);
+            border-top: 1px solid rgba(212, 184, 167, 0.3);
+            margin-top: auto;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer p {
+            font-family: 'EB Garamond', serif;
+            font-size: 0.9rem;
+            color: #8b7355;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header {
+                height: 100px;
+                padding: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .back-button {
+                position: static;
+                order: 1;
+                width: 100%;
+                text-align: center;
+                margin-bottom: 10px;
+            }
+
+            .btn-back {
+                display: inline-flex;
+                min-width: 140px;
+                height: 42px;
+                font-size: 1rem;
+                padding: 10px 20px;
+            }
+
+            .auth-buttons {
+                order: 2;
+                margin-left: 0;
+                margin-top: 0;
+                padding: 0;
+                gap: 10px;
+            }
+
+            .btn-auth {
+                padding: 8px 16px;
+                min-width: 100px;
+                height: 40px;
+                font-size: 0.95rem;
+            }
+
+            .main-content {
+                padding: 110px 15px 30px;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .measurements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .messages {
+                top: 110px;
+                right: 10px;
+                left: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 1.6rem;
+            }
+
+            .measurement-card {
+                padding: 18px;
+            }
+
+            .card-header h3 {
+                font-size: 1.2rem;
+            }
+
+            .measurements-list li {
+                font-size: 0.9rem;
+            }
+
+            .btn-select {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="back-button">
+            <a href="/" class="btn-back">
+                <i class="fas fa-arrow-left"></i>
+                <span>На главную</span>
+            </a>
+        </div>
+        <div class="auth-buttons">
+            <a href="{% url 'profile' %}" class="btn-auth profile-btn">
+                <i class="fas fa-user"></i>
+                <span class="btn-text">Мой профиль</span>
+            </a>
+            <a href="{% url 'logout' %}" class="btn-auth logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span class="btn-text">Выйти</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Мои мерки</h1>
+                <div class="divider"></div>
+            </div>
+
+            <div class="create-btn-container">
+                <a href="{% url 'dressmaking:create_measurements' %}" class="btn-create">
+                    <i class="fas fa-plus"></i>
+                    <span>Новые мерки</span>
+                </a>
+            </div>
+
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% if measurements %}
+            <div class="measurements-grid">
+                {% for measurement in measurements %}
+                <div class="measurement-card">
+                    <div class="card-header">
+                        <h3>{{ measurement.name }}</h3>
+                        <span class="card-date">{{ measurement.created_at|date:"d.m.Y" }}</span>
+                    </div>
+                    <ul class="measurements-list">
+                        <li><span class="measurement-label">Обхват груди:</span><span class="measurement-value">{{ measurement.chest }} см</span></li>
+                        <li><span class="measurement-label">Обхват талии:</span><span class="measurement-value">{{ measurement.waist }} см</span></li>
+                        <li><span class="measurement-label">Обхват бёдер:</span><span class="measurement-value">{{ measurement.hips }} см</span></li>
+                        <li><span class="measurement-label">Длина юбки:</span><span class="measurement-value">{{ measurement.skirt_length }} см</span></li>
+                        <li><span class="measurement-label">Длина плеча:</span><span class="measurement-value">{{ measurement.shoulder_length }} см</span></li>
+                    </ul>
+                    <div class="card-actions">
+                        <a href="{% url 'dressmaking:select_pattern' measurement.id %}" class="btn-select">
+                            <i class="fas fa-cut"></i>
+                            <span>Построить выкройку</span>
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-tape"></i>
+                <p>У вас пока нет сохранённых мерок</p>
+                <a href="{% url 'dressmaking:create_measurements' %}" class="btn-create">Создать первый набор мерок</a>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2024 Dressmaking — Создайте идеальную выкройку по своим меркам</p>
+    </footer>
+
+    <script>
+        setTimeout(function() {
+            var messages = document.querySelectorAll('.message');
+            messages.forEach(function(message) {
+                message.style.opacity = '0';
+                setTimeout(function() {
+                    message.remove();
+                }, 300);
+            });
+        }, 3000);
+    </script>
+</body>
+</html>
