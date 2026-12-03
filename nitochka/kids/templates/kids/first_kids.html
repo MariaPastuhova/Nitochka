@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для маленьких мастерят</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Cormorant+Garamond:wght@300;400;500&family=EB+Garamond:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'kids/css/first_kids.css' %}">
+</head>
+<body>
+    <!-- Кнопка назад на главную -->
+    <div class="back-button-container">
+        <a href="{% url 'first' %}" class="back-btn">
+            <i class="fas fa-chevron-left"></i>
+            <span>На главную</span>
+        </a>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <div class="title-container">
+            <h1 class="title">Для маленьких мастерят</h1>
+            <div class="divider"></div>
+            <p class="subtitle">Творчество, которое развивает и радует</p>
+        </div>
+
+        <!-- Кнопки детских активностей -->
+        <div class="buttons-grid">
+            <a href="{% url 'draw' %}" class="main-btn btn-drawing">
+                <div class="btn-icon">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <div class="btn-text">
+                    <h3>Рисование</h3>
+                    <p>Учимся рисовать животных, героев и природу</p>
+                </div>
+                <div class="btn-overlay"></div>
+            </a>
+
+            <a href="#" class="main-btn btn-coloring">
+                <div class="btn-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <div class="btn-text">
+                    <h3>Раскраски</h3>
+                    <p>Волшебный мир красок и цветных карандашей</p>
+                </div>
+                <div class="btn-overlay"></div>
+            </a>
+
+            <a href="#" class="main-btn btn-toys">
+                <div class="btn-icon">
+                    <i class="fas fa-paw"></i>
+                </div>
+                <div class="btn-text">
+                    <h3>Мягкие игрушки</h3>
+                    <p>Создаём друзей своими руками</p>
+                </div>
+                <div class="btn-overlay"></div>
+            </a>
+        </div>
+
+        <!-- Декоративные элементы -->
+        <div class="decorations">
+            <div class="decoration leaf-1"></div>
+            <div class="decoration leaf-2"></div>
+            <div class="decoration leaf-3"></div>
+            <div class="decoration flower-1"></div>
+            <div class="decoration flower-2"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Nitochka © 2025</p>
+    </footer>
+</body>
+</html>

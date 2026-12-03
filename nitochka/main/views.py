@@ -1,10 +1,26 @@
 from django.shortcuts import render
 
+from .scheme import get_context
+
+
 def first(request):
-    return render(request, 'main/first.html')
+    """Главная страница."""
+    return render(request, "main/first.html")
+
 
 def scheme(request):
-    return render(request, 'main/scheme.html')
+    """Страница генератора схемы вышивки."""
+    context = get_context(request)
+    return render(request, "main/scheme.html", context)
+
+def patterns(request):
+    """Страница генератора выкроек."""
+    context = {
+        'title': 'Генератор выкроек',
+        'message': 'Добро пожаловать в генератор выкроек!'
+    }
+    return render(request, "main/patterns.html", context)
 
 def profile(request):
-    return render(request, 'main/profile.html')
+    """Страница пользовательского профиля."""
+    return render(request, "main/profile.html")

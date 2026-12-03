@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учимся рисовать цветочек</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Cormorant+Garamond:wght@300;400;500&family=EB+Garamond:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #f5f9f3 0%, #f0f5e9 100%);
+            color: #4a5d4a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Кнопка назад */
+        .back-button-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            text-decoration: none;
+            color: #6b8c6b;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(155, 188, 155, 0.3);
+            box-shadow: 0 4px 15px rgba(107, 140, 107, 0.1);
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateX(-3px);
+            box-shadow: 0 6px 20px rgba(107, 140, 107, 0.15);
+            color: #5a7a5a;
+        }
+
+        /* Основной контент */
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 100px 20px 40px;
+            flex: 1;
+        }
+
+        .title-container {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 400;
+            color: #6b8c6b;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.4rem;
+            color: #7a9a7a;
+            font-weight: 300;
+        }
+
+        /* Основная область */
+        .drawing-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        @media (min-width: 900px) {
+            .drawing-area {
+                flex-direction: row;
+                align-items: flex-start;
+                justify-content: center;
+            }
+        }
+
+        /* Холст для рисования */
+        .canvas-container {
+            flex: 1;
+            max-width: 500px;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(107, 140, 107, 0.15);
+            border: 2px solid rgba(155, 188, 155, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .canvas-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%239bbc9b' fill-opacity='0.05' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        #drawingCanvas {
+            width: 100%;
+            height: 400px;
+            display: block;
+            background: #f9fdf9;
+            border-radius: 10px;
+            cursor: crosshair;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Панель управления */
+        .controls {
+            flex: 1;
+            max-width: 400px;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(107, 140, 107, 0.15);
+            border: 2px solid rgba(155, 188, 155, 0.2);
+        }
+
+        .step-info {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .step-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #4a5d4a;
+            margin-bottom: 10px;
+        }
+
+        .step-description {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.2rem;
+            color: #7a9a7a;
+        }
+
+        /* Кнопки шагов */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .step-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 10px;
+            background: #f0f5e9;
+            border: 2px solid #d4e8d4;
+            border-radius: 15px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: #5a7a5a;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            min-height: 80px;
+        }
+
+        .step-btn:hover {
+            background: #e6f2e6;
+            transform: translateY(-2px);
+        }
+
+        .step-btn.active {
+            background: #c2d9c2;
+            color: white;
+            border-color: #9bbc9b;
+            box-shadow: 0 4px 15px rgba(107, 140, 107, 0.2);
+        }
+
+        .step-btn.completed {
+            background: #9bbc9b;
+            color: white;
+            border-color: #7a9a7a;
+        }
+
+        .step-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .step-text {
+            font-size: 0.9rem;
+        }
+
+        /* Цветные кружки для раскраски */
+        .color-palette {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .color-circle {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid white;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .color-circle:hover {
+            transform: scale(1.2);
+        }
+
+        .color-circle.active {
+            transform: scale(1.2);
+            box-shadow: 0 0 0 3px #9bbc9b;
+        }
+
+        /* Кнопки управления */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .action-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-prev {
+            background: #f0f5e9;
+            color: #5a7a5a;
+            border: 2px solid #d4e8d4;
+        }
+
+        .btn-next {
+            background: #9bbc9b;
+            color: white;
+            border: 2px solid #7a9a7a;
+        }
+
+        .btn-reset {
+            background: #f9fdf9;
+            color: #7a9a7a;
+            border: 2px solid #d4e8d4;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(107, 140, 107, 0.2);
+        }
+
+        /* Инструкция */
+        .instructions {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9fdf9;
+            border-radius: 15px;
+            border-left: 4px solid #9bbc9b;
+        }
+
+        .instructions h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #4a5d4a;
+            margin-bottom: 10px;
+        }
+
+        .instructions p {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.1rem;
+            color: #7a9a7a;
+            line-height: 1.5;
+        }
+
+        /* Подвал */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(155, 188, 155, 0.1);
+            border-top: 1px solid rgba(155, 188, 155, 0.2);
+            margin-top: auto;
+        }
+
+        .footer p {
+            font-family: 'EB Garamond', serif;
+            font-size: 1rem;
+            color: #7a9a7a;
+            font-weight: 300;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 900px) {
+            .container {
+                padding: 80px 15px 30px;
+            }
+
+            .title {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .action-buttons {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .step-btn {
+                min-height: 70px;
+            }
+
+            .back-btn span {
+                display: none;
+            }
+
+            .title {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .color-circle {
+                width: 30px;
+                height: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Кнопка назад -->
+    <div class="back-button-container">
+        <a href="#" class="back-btn" onclick="history.back()">
+            <i class="fas fa-chevron-left"></i>
+            <span>Назад</span>
+        </a>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <div class="title-container">
+            <h1 class="title">Учимся рисовать цветочек</h1>
+            <p class="subtitle">Поэтапное рисование для детей</p>
+        </div>
+
+        <div class="drawing-area">
+            <!-- Холст для рисования -->
+            <div class="canvas-container">
+                <canvas id="drawingCanvas" width="500" height="400"></canvas>
+            </div>
+
+            <!-- Панель управления -->
+            <div class="controls">
+                <div class="step-info">
+                    <h2 class="step-title">Шаг 1: Серединка цветка</h2>
+                    <p class="step-description">Нарисуйте круг для серединки</p>
+                </div>
+
+                <!-- Кнопки шагов -->
+                <div class="steps-grid">
+                    <button class="step-btn active" data-step="1">
+                        <span class="step-number">1</span>
+                        <span class="step-text">Серединка</span>
+                    </button>
+                    <button class="step-btn" data-step="2">
+                        <span class="step-number">2</span>
+                        <span class="step-text">Лепестки</span>
+                    </button>
+                    <button class="step-btn" data-step="3">
+                        <span class="step-number">3</span>
+                        <span class="step-text">Стебель</span>
+                    </button>
+                    <button class="step-btn" data-step="4">
+                        <span class="step-number">4</span>
+                        <span class="step-text">Листья</span>
+                    </button>
+                    <button class="step-btn" data-step="5">
+                        <span class="step-number">5</span>
+                        <span class="step-text">Травинки</span>
+                    </button>
+                    <button class="step-btn" data-step="6">
+                        <span class="step-number">6</span>
+                        <span class="step-text">Узор на лепестках</span>
+                    </button>
+                    <button class="step-btn" data-step="7">
+                        <span class="step-number">7</span>
+                        <span class="step-text">Солнышко</span>
+                    </button>
+                    <button class="step-btn" data-step="8">
+                        <span class="step-number">8</span>
+                        <span class="step-text">Раскрасить</span>
+                    </button>
+                </div>
+
+                <!-- Палитра цветов (только на шаге 8) -->
+                <div class="color-palette" id="colorPalette" style="display: none;">
+                    <div class="color-circle" style="background-color: #ff6b6b;" data-color="#ff6b6b"></div>
+                    <div class="color-circle" style="background-color: #ffa726;" data-color="#ffa726"></div>
+                    <div class="color-circle" style="background-color: #ffee58;" data-color="#ffee58"></div>
+                    <div class="color-circle" style="background-color: #66bb6a;" data-color="#66bb6a"></div>
+                    <div class="color-circle" style="background-color: #42a5f5;" data-color="#42a5f5"></div>
+                    <div class="color-circle" style="background-color: #ab47bc;" data-color="#ab47bc"></div>
+                    <div class="color-circle" style="background-color: #26c6da;" data-color="#26c6da"></div>
+                    <div class="color-circle" style="background-color: #8d6e63;" data-color="#8d6e63"></div>
+                </div>
+
+                <!-- Кнопки управления -->
+                <div class="action-buttons">
+                    <button class="action-btn btn-prev" id="prevBtn">
+                        <i class="fas fa-arrow-left"></i> Назад
+                    </button>
+                    <button class="action-btn btn-next" id="nextBtn">
+                        Вперед <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="action-btn btn-reset" id="resetBtn">
+                        <i class="fas fa-redo"></i> Заново
+                    </button>
+                </div>
+
+                <!-- Инструкция -->
+                <div class="instructions">
+                    <h3>Как рисовать:</h3>
+                    <p>Нажимайте на цифры по порядку. Цветочек рисуется от серединки к лепесткам. На шаге 8 появится палитра цветов - выбирайте цвет и кликайте на части цветка, чтобы раскрасить их!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Nitochka Kids © 2024 — Учимся рисовать с удовольствием</p>
+    </footer>
+
+    <script>
+        // Инициализация canvas
+        const canvas = document.getElementById('drawingCanvas');
+        const ctx = canvas.getContext('2d');
+        const stepButtons = document.querySelectorAll('.step-btn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const stepTitle = document.querySelector('.step-title');
+        const stepDescription = document.querySelector('.step-description');
+        const colorPalette = document.getElementById('colorPalette');
+        const colorCircles = document.querySelectorAll('.color-circle');
+
+        let currentStep = 1;
+        const totalSteps = 8;
+        let selectedColor = '#ff6b6b'; // Красный по умолчанию
+        let coloredParts = new Set(); // Какие части уже раскрашены
+
+        // Описания шагов
+        const stepDescriptions = {
+            1: { title: "Шаг 1: Серединка цветка", desc: "Нарисуйте круг для серединки" },
+            2: { title: "Шаг 2: Лепестки", desc: "Добавьте 5 лепестков вокруг серединки" },
+            3: { title: "Шаг 3: Стебель", desc: "Нарисуйте длинный стебель" },
+            4: { title: "Шаг 4: Листья", desc: "Добавьте листья на стебле" },
+            5: { title: "Шаг 5: Травинки", desc: "Нарисуйте травинки у основания" },
+            6: { title: "Шаг 6: Узор на лепестках", desc: "Добавьте линии на лепестках" },
+            7: { title: "Шаг 7: Солнышко", desc: "Нарисуйте солнышко в углу" },
+            8: { title: "Шаг 8: Раскрасить", desc: "Выберите цвет и раскрасьте части цветка" }
+        };
+
+        // Очистка canvas
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        // Рисование шага
+        function drawStep(step) {
+            clearCanvas();
+
+            // Рисуем все предыдущие шаги
+            for (let i = 1; i <= step; i++) {
+                drawPart(i);
+            }
+
+            // Рисуем раскрашенные части
+            drawColoredParts();
+        }
+
+        // Рисование частей цветка
+        function drawPart(part) {
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#4a5d4a';
+            ctx.fillStyle = 'transparent';
+
+            switch(part) {
+                case 1: // Серединка цветка
+                    ctx.beginPath();
+                    ctx.arc(250, 150, 30, 0, Math.PI * 2);
+                    ctx.stroke();
+                    break;
+
+                case 2: // Лепестки (5 лепестков)
+                    const centerX = 250;
+                    const centerY = 150;
+                    const petalRadius = 60;
+
+                    for (let i = 0; i < 5; i++) {
+                        const angle = (i * 2 * Math.PI / 5) - Math.PI / 2;
+                        const petalX = centerX + Math.cos(angle) * petalRadius;
+                        const petalY = centerY + Math.sin(angle) * petalRadius;
+
+                        ctx.beginPath();
+                        ctx.ellipse(petalX, petalY, 40, 25, angle, 0, Math.PI * 2);
+                        ctx.stroke();
+                    }
+                    break;
+
+                case 3: // Стебель
+                    ctx.beginPath();
+                    ctx.moveTo(250, 180);
+                    ctx.lineTo(250, 320);
+                    ctx.stroke();
+                    break;
+
+                case 4: // Листья
+                    // Левый лист
+                    ctx.beginPath();
+                    ctx.ellipse(230, 250, 25, 15, -0.5, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    // Правый лист
+                    ctx.beginPath();
+                    ctx.ellipse(270, 250, 25, 15, 0.5, 0, Math.PI * 2);
+                    ctx.stroke();
+                    break;
+
+                case 5: // Травинки у основания
+                    ctx.lineWidth = 2;
+                    for (let i = 0; i < 5; i++) {
+                        const x = 200 + i * 25;
+                        ctx.beginPath();
+                        ctx.moveTo(x, 320);
+                        ctx.quadraticCurveTo(x + 10, 300, x + 20, 320);
+                        ctx.stroke();
+                    }
+                    ctx.lineWidth = 3;
+                    break;
+
+                case 6: // Узор на лепестках (линии)
+                    ctx.lineWidth = 2;
+                    const patternCenterX = 250;
+                    const patternCenterY = 150;
+                    const patternRadius = 60;
+
+                    for (let i = 0; i < 5; i++) {
+                        const angle = (i * 2 * Math.PI / 5) - Math.PI / 2;
+                        const petalX = patternCenterX + Math.cos(angle) * patternRadius;
+                        const petalY = patternCenterY + Math.sin(angle) * patternRadius;
+
+                        // Линии от центра к краю лепестка
+                        ctx.beginPath();
+                        ctx.moveTo(patternCenterX, patternCenterY);
+                        ctx.lineTo(petalX + Math.cos(angle) * 35, petalY + Math.sin(angle) * 35);
+                        ctx.stroke();
+
+                        // Поперечные линии на лепестках
+                        ctx.beginPath();
+                        ctx.moveTo(
+                            petalX - Math.sin(angle) * 15,
+                            petalY + Math.cos(angle) * 15
+                        );
+                        ctx.lineTo(
+                            petalX + Math.sin(angle) * 15,
+                            petalY - Math.cos(angle) * 15
+                        );
+                        ctx.stroke();
+                    }
+                    ctx.lineWidth = 3;
+                    break;
+
+                case 7: // Солнышко
+                    // Солнце
+                    ctx.fillStyle = '#FFD700';
+                    ctx.beginPath();
+                    ctx.arc(400, 80, 40, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#FFA500';
+                    ctx.stroke();
+
+                    // Лучи солнца
+                    ctx.strokeStyle = '#FFA500';
+                    ctx.lineWidth = 4;
+                    for (let i = 0; i < 8; i++) {
+                        const angle = (i * Math.PI) / 4;
+                        const startX = 400 + Math.cos(angle) * 40;
+                        const startY = 80 + Math.sin(angle) * 40;
+                        const endX = 400 + Math.cos(angle) * 60;
+                        const endY = 80 + Math.sin(angle) * 60;
+
+                        ctx.beginPath();
+                        ctx.moveTo(startX, startY);
+                        ctx.lineTo(endX, endY);
+                        ctx.stroke();
+                    }
+
+                    // Улыбка солнца
+                    ctx.strokeStyle = '#FF8C00';
+                    ctx.beginPath();
+                    ctx.arc(400, 90, 20, 0.2, Math.PI - 0.2);
+                    ctx.stroke();
+
+                    // Глаза солнца
+                    ctx.fillStyle = '#FF8C00';
+                    ctx.beginPath();
+                    ctx.arc(390, 70, 5, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.arc(410, 70, 5, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.strokeStyle = '#4a5d4a';
+                    ctx.lineWidth = 3;
+                    break;
+            }
+        }
+
+        // Рисование раскрашенных частей
+        function drawColoredParts() {
+            coloredParts.forEach(partData => {
+                const [partId, color] = partData.split('|');
+                colorPart(partId, color);
+            });
+        }
+
+        // Раскрашивание конкретной части
+        function colorPart(partId, color) {
+            ctx.fillStyle = color;
+
+            switch(partId) {
+                case 'center': // Серединка
+                    ctx.beginPath();
+                    ctx.arc(250, 150, 30, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                    break;
+
+                case 'petal1': // Лепесток 1
+                    drawColoredPetal(0, color);
+                    break;
+                case 'petal2': // Лепесток 2
+                    drawColoredPetal(1, color);
+                    break;
+                case 'petal3': // Лепесток 3
+                    drawColoredPetal(2, color);
+                    break;
+                case 'petal4': // Лепесток 4
+                    drawColoredPetal(3, color);
+                    break;
+                case 'petal5': // Лепесток 5
+                    drawColoredPetal(4, color);
+                    break;
+
+                case 'stem': // Стебель
+                    ctx.beginPath();
+                    ctx.moveTo(250, 180);
+                    ctx.lineTo(250, 320);
+                    ctx.lineWidth = 10;
+                    ctx.strokeStyle = color;
+                    ctx.stroke();
+                    ctx.lineWidth = 3;
+                    ctx.strokeStyle = '#4a5d4a';
+                    break;
+
+                case 'leaf1': // Левый лист
+                    ctx.beginPath();
+                    ctx.ellipse(230, 250, 25, 15, -0.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                    break;
+
+                case 'leaf2': // Правый лист
+                    ctx.beginPath();
+                    ctx.ellipse(270, 250, 25, 15, 0.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                    break;
+
+                case 'sun': // Солнышко
+                    ctx.fillStyle = color;
+                    ctx.beginPath();
+                    ctx.arc(400, 80, 40, 0, Math.PI * 2);
+                    ctx.fill();
+                    break;
+            }
+        }
+
+        // Рисование раскрашенного лепестка
+        function drawColoredPetal(petalIndex, color) {
+            const centerX = 250;
+            const centerY = 150;
+            const petalRadius = 60;
+
+            const angle = (petalIndex * 2 * Math.PI / 5) - Math.PI / 2;
+            const petalX = centerX + Math.cos(angle) * petalRadius;
+            const petalY = centerY + Math.sin(angle) * petalRadius;
+
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.ellipse(petalX, petalY, 40, 25, angle, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+        }
+
+        // Проверка клика на часть цветка
+        function checkClickOnPart(x, y) {
+            // Проверяем серединку
+            const dxCenter = x - 250;
+            const dyCenter = y - 150;
+            if (dxCenter * dxCenter + dyCenter * dyCenter <= 30 * 30) {
+                return 'center';
+            }
+
+            // Проверяем лепестки
+            for (let i = 0; i < 5; i++) {
+                const angle = (i * 2 * Math.PI / 5) - Math.PI / 2;
+                const petalX = 250 + Math.cos(angle) * 60;
+                const petalY = 150 + Math.sin(angle) * 60;
+
+                // Упрощенная проверка для эллипса
+                const dx = (x - petalX) * Math.cos(-angle) - (y - petalY) * Math.sin(-angle);
+                const dy = (x - petalX) * Math.sin(-angle) + (y - petalY) * Math.cos(-angle);
+
+                if ((dx * dx) / (40 * 40) + (dy * dy) / (25 * 25) <= 1) {
+                    return `petal${i + 1}`;
+                }
+            }
+
+            // Проверяем стебель (простая проверка линии)
+            if (x >= 245 && x <= 255 && y >= 180 && y <= 320) {
+                return 'stem';
+            }
+
+            // Проверяем листья
+            const dxLeaf1 = (x - 230) * Math.cos(0.5) - (y - 250) * Math.sin(0.5);
+            const dyLeaf1 = (x - 230) * Math.sin(0.5) + (y - 250) * Math.cos(0.5);
+            if ((dxLeaf1 * dxLeaf1) / (25 * 25) + (dyLeaf1 * dyLeaf1) / (15 * 15) <= 1) {
+                return 'leaf1';
+            }
+
+            const dxLeaf2 = (x - 270) * Math.cos(-0.5) - (y - 250) * Math.sin(-0.5);
+            const dyLeaf2 = (x - 270) * Math.sin(-0.5) + (y - 250) * Math.cos(-0.5);
+            if ((dxLeaf2 * dxLeaf2) / (25 * 25) + (dyLeaf2 * dyLeaf2) / (15 * 15) <= 1) {
+                return 'leaf2';
+            }
+
+            // Проверяем солнышко
+            const dxSun = x - 400;
+            const dySun = y - 80;
+            if (dxSun * dxSun + dySun * dySun <= 40 * 40) {
+                return 'sun';
+            }
+
+            return null;
+        }
+
+        // Обновление UI
+        function updateUI() {
+            // Обновляем кнопки
+            stepButtons.forEach(btn => {
+                const step = parseInt(btn.dataset.step);
+                btn.classList.remove('active', 'completed');
+
+                if (step === currentStep) {
+                    btn.classList.add('active');
+                } else if (step < currentStep) {
+                    btn.classList.add('completed');
+                }
+            });
+
+            // Обновляем текст
+            stepTitle.textContent = stepDescriptions[currentStep].title;
+            stepDescription.textContent = stepDescriptions[currentStep].desc;
+
+            // Показываем/скрываем палитру
+            if (currentStep === 8) {
+                colorPalette.style.display = 'flex';
+                canvas.style.cursor = 'pointer';
+            } else {
+                colorPalette.style.display = 'none';
+                canvas.style.cursor = 'crosshair';
+            }
+
+            // Обновляем кнопки навигации
+            prevBtn.disabled = currentStep === 1;
+            nextBtn.disabled = currentStep === totalSteps;
+            prevBtn.style.opacity = prevBtn.disabled ? '0.5' : '1';
+            nextBtn.style.opacity = nextBtn.disabled ? '0.5' : '1';
+
+            // Рисуем текущий шаг
+            drawStep(currentStep);
+        }
+
+        // Обработчики событий для кнопок шагов
+        stepButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentStep = parseInt(btn.dataset.step);
+                updateUI();
+            });
+        });
+
+        // Выбор цвета
+        colorCircles.forEach(circle => {
+            circle.addEventListener('click', () => {
+                // Убираем активный класс у всех
+                colorCircles.forEach(c => c.classList.remove('active'));
+                // Добавляем активный класс к выбранному
+                circle.classList.add('active');
+                selectedColor = circle.dataset.color;
+            });
+        });
+
+        // Обработчик клика на canvas для раскраски
+        canvas.addEventListener('click', (e) => {
+            if (currentStep !== 8) return;
+
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const partId = checkClickOnPart(x, y);
+            if (partId) {
+                coloredParts.add(`${partId}|${selectedColor}`);
+                drawStep(currentStep);
+            }
+        });
+
+        // Кнопка "Назад"
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 1) {
+                currentStep--;
+                updateUI();
+            }
+        });
+
+        // Кнопка "Вперед"
+        nextBtn.addEventListener('click', () => {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateUI();
+            }
+        });
+
+        // Кнопка "Заново"
+        resetBtn.addEventListener('click', () => {
+            currentStep = 1;
+            coloredParts.clear();
+            updateUI();
+
+            // Сбрасываем активный цвет
+            colorCircles.forEach(c => c.classList.remove('active'));
+            colorCircles[0].classList.add('active');
+            selectedColor = '#ff6b6b';
+        });
+
+        // Инициализация
+        updateUI();
+        colorCircles[0].classList.add('active');
+
+        // Поддержка клавиатуры
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' && currentStep > 1) {
+                currentStep--;
+                updateUI();
+            } else if (e.key === 'ArrowRight' && currentStep < totalSteps) {
+                currentStep++;
+                updateUI();
+            } else if (e.key === 'Home') {
+                currentStep = 1;
+                updateUI();
+            }
+        });
+    </script>
+</body>
+</html>

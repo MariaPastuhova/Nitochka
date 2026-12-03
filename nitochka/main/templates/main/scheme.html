@@ -1,10 +1,718 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nitochka - Генератор схемы</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Cormorant+Garamond:wght@300;400;500&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #fef9f3 0%, #f7f1e9 100%);
+            color: #5d4037;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 15px 0;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: #f5f0e8;
+            color: #7d6b58;
+            text-decoration: none;
+            border-radius: 20px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border: 1px solid #e8d8c5;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #e8d8c5;
+            transform: translateY(-2px);
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: #8b7355;
+            font-weight: 500;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(139, 115, 85, 0.1);
+            border: 1px solid rgba(232, 216, 197, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            color: #5d4037;
+            font-weight: 500;
+        }
+
+        .form-label i {
+            color: #8b7355;
+            margin-right: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e8d8c5;
+            border-radius: 10px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            background: #faf8f5;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #8b7355;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .custom-field {
+            margin-top: 10px;
+            display: none;
+        }
+
+        .custom-field.visible {
+            display: block;
+        }
+
+        .custom-hint {
+            font-size: 0.85rem;
+            color: #a1887f;
+            margin-top: 5px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #8b7355 0%, #a08060 100%);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 115, 85, 0.3);
+        }
+
+        .errors {
+            background: #fef0f0;
+            color: #c0392b;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6c6;
+            font-size: 0.95rem;
+        }
+
+        .errors p + p {
+            margin-top: 4px;
+        }
+
+        .result-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: #5d4037;
+        }
+
+        .result-info i {
+            color: #8b7355;
+            margin-right: 5px;
+        }
+
+        .download-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .download-btn {
+            padding: 10px 20px;
+            background: #d4b8a7;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 20px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            background: #c8a992;
+            transform: translateY(-2px);
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 10px 25px;
+            border: 1px solid #e8d8c5;
+            background: #f9f5f0;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: #7d6b58;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: #8b7355;
+            color: #fff;
+            border-color: #8b7355;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: flex;
+            justify-content: center;
+        }
+
+        .scheme-container {
+            position: relative;
+            display: inline-block;
+            border: 1px solid #e8d8c5;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f5f5f5;
+            max-width: 100%;
+        }
+
+        .scheme-wrapper {
+            overflow: auto;
+            cursor: grab;
+            max-height: 70vh;
+            user-select: none;
+        }
+
+        .scheme-wrapper:active {
+            cursor: grabbing;
+        }
+
+        .scheme-wrapper img {
+            display: block;
+        }
+
+        .zoom-controls {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+            z-index: 10;
+        }
+
+        .zoom-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #e8d8c5;
+            background: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: #7d6b58;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zoom-btn:hover {
+            background: #f5f0e8;
+        }
+
+        .zoom-level {
+            padding: 0 10px;
+            background: #fff;
+            border: 1px solid #e8d8c5;
+            border-radius: 8px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.9rem;
+            color: #7d6b58;
+            display: flex;
+            align-items: center;
+        }
+
+        .palette-section {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #e8d8c5;
+        }
+
+        .palette-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: #8b7355;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .palette-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .palette-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            background: #faf8f5;
+            border-radius: 10px;
+        }
+
+        .color-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 2px solid #e8d8c5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.95rem;
+        }
+
+        .color-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .color-hex {
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: #5d4037;
+        }
+
+        .color-count {
+            font-size: 0.85rem;
+            color: #a1887f;
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .page-title {
+                order: -1;
+                font-size: 1.8rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .result-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+        }
+    </style>
 </head>
 <body>
+    <div class="page-header">
+        <a href="{% url 'first' %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            <span>На главную</span>
+        </a>
+        <h1 class="page-title">Генератор схемы вышивки</h1>
+        <div style="width: 100px;"></div>
+    </div>
 
+    <div class="content">
+        <div class="card">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="errors">
+                        {% for error in form.non_field_errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                        {% for field in form %}
+                            {% for error in field.errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-image"></i> Изображение
+                    </label>
+                    {{ form.image }}
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-ruler-combined"></i> Размер схемы
+                        </label>
+                        {{ form.width_preset }}
+                        <div class="custom-field" id="width-custom-field">
+                            {{ form.width_custom }}
+                            <div class="custom-hint">От 10 до 200 крестиков</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-palette"></i> Количество цветов
+                        </label>
+                        {{ form.colors_preset }}
+                        <div class="custom-field" id="colors-custom-field">
+                            {{ form.colors_custom }}
+                            <div class="custom-hint">От 2 до 30 цветов</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-magic"></i> Создать схему
+                </button>
+            </form>
+        </div>
+
+        {% if result %}
+            <div class="card">
+                <div class="result-info">
+                    <span>
+                        <i class="fas fa-ruler-combined"></i>
+                        {{ result.dimensions.0 }} × {{ result.dimensions.1 }}
+                    </span>
+                    <span>
+                        <i class="fas fa-th"></i>
+                        {{ result.total_stitches }} крестиков
+                    </span>
+                    <span>
+                        <i class="fas fa-palette"></i>
+                        {{ result.palette|length }} цветов
+                    </span>
+                </div>
+
+                <div class="download-buttons">
+                    <a href="data:image/png;base64,{{ result.color_image }}"
+                       download="схема_цветная.png"
+                       class="download-btn">
+                        <i class="fas fa-download"></i>
+                        Цветная
+                    </a>
+                    <a href="data:image/png;base64,{{ result.pattern_image }}"
+                       download="схема_символы.png"
+                       class="download-btn">
+                        <i class="fas fa-download"></i>
+                        Символы
+                    </a>
+                    <a href="data:image/png;base64,{{ result.combined_image }}"
+                       download="схема_комбинированная.png"
+                       class="download-btn">
+                        <i class="fas fa-download"></i>
+                        Комбинированная
+                    </a>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="showTab('color', this)">
+                        Цветная
+                    </button>
+                    <button class="tab-btn" onclick="showTab('pattern', this)">
+                        Символы
+                    </button>
+                    <button class="tab-btn" onclick="showTab('combined', this)">
+                        Комбинированная
+                    </button>
+                </div>
+
+                <div id="color" class="tab-content active">
+                    <div class="scheme-container">
+                        <div class="zoom-controls">
+                            <button type="button" class="zoom-btn" onclick="zoomOut()">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span class="zoom-level">100%</span>
+                            <button type="button" class="zoom-btn" onclick="zoomIn()">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <button type="button" class="zoom-btn" onclick="zoomReset()">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                        <div class="scheme-wrapper" oncontextmenu="return false;">
+                            <img src="data:image/png;base64,{{ result.color_image }}"
+                                 alt="Цветная схема"
+                                 class="scheme-img"
+                                 draggable="false">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="pattern" class="tab-content">
+                    <div class="scheme-container">
+                        <div class="zoom-controls">
+                            <button type="button" class="zoom-btn" onclick="zoomOut()">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span class="zoom-level">100%</span>
+                            <button type="button" class="zoom-btn" onclick="zoomIn()">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <button type="button" class="zoom-btn" onclick="zoomReset()">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                        <div class="scheme-wrapper" oncontextmenu="return false;">
+                            <img src="data:image/png;base64,{{ result.pattern_image }}"
+                                 alt="Схема с символами"
+                                 class="scheme-img"
+                                 draggable="false">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="combined" class="tab-content">
+                    <div class="scheme-container">
+                        <div class="zoom-controls">
+                            <button type="button" class="zoom-btn" onclick="zoomOut()">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span class="zoom-level">100%</span>
+                            <button type="button" class="zoom-btn" onclick="zoomIn()">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <button type="button" class="zoom-btn" onclick="zoomReset()">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                        <div class="scheme-wrapper" oncontextmenu="return false;">
+                            <img src="data:image/png;base64,{{ result.combined_image }}"
+                                 alt="Комбинированная схема"
+                                 class="scheme-img"
+                                 draggable="false">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="palette-section">
+                    <h3 class="palette-title">
+                        <i class="fas fa-palette"></i>
+                        Палитра цветов
+                    </h3>
+                    <div class="palette-list">
+                        {% for item in result.palette %}
+                            <div class="palette-item">
+                                <div class="color-box"
+                                     style="background-color: {{ item.hex }}; color: {{ item.text_color }};">
+                                    {{ item.symbol }}
+                                </div>
+                                <div class="color-info">
+                                    <span class="color-hex">{{ item.hex }}</span>
+                                    <span class="color-count">{{ item.count }} шт.</span>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Показ/скрытие кастомных полей
+        function toggleCustomField(selectId, fieldId) {
+            const select = document.getElementById(selectId);
+            const field = document.getElementById(fieldId);
+
+            if (!select || !field) return;
+
+            if (select.value === 'custom') {
+                field.classList.add('visible');
+            } else {
+                field.classList.remove('visible');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const widthSelect = document.getElementById('id_width_preset');
+            const colorsSelect = document.getElementById('id_colors_preset');
+
+            if (widthSelect) {
+                widthSelect.addEventListener('change', () => {
+                    toggleCustomField('id_width_preset', 'width-custom-field');
+                });
+                toggleCustomField('id_width_preset', 'width-custom-field');
+            }
+
+            if (colorsSelect) {
+                colorsSelect.addEventListener('change', () => {
+                    toggleCustomField('id_colors_preset', 'colors-custom-field');
+                });
+                toggleCustomField('id_colors_preset', 'colors-custom-field');
+            }
+
+            // drag-to-scroll
+            document.querySelectorAll('.scheme-wrapper').forEach((wrapper) => {
+                wrapper.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    if (e.deltaY < 0) {
+                        zoomIn();
+                    } else {
+                        zoomOut();
+                    }
+                }, { passive: false });
+
+                let isDragging = false;
+                let startX;
+                let startY;
+                let scrollLeft;
+                let scrollTop;
+
+                wrapper.addEventListener('mousedown', (e) => {
+                    if (e.button !== 0) return;
+                    isDragging = true;
+                    wrapper.style.cursor = 'grabbing';
+                    startX = e.clientX;
+                    startY = e.clientY;
+                    scrollLeft = wrapper.scrollLeft;
+                    scrollTop = wrapper.scrollTop;
+                    e.preventDefault();
+                });
+
+                document.addEventListener('mouseup', () => {
+                    if (!isDragging) return;
+                    isDragging = false;
+                    wrapper.style.cursor = 'grab';
+                });
+
+                document.addEventListener('mousemove', (e) => {
+                    if (!isDragging) return;
+                    const dx = e.clientX - startX;
+                    const dy = e.clientY - startY;
+                    wrapper.scrollLeft = scrollLeft - dx;
+                    wrapper.scrollTop = scrollTop - dy;
+                });
+            });
+
+            zoomReset();
+        });
+
+        // Зум для всех схем
+        let zoomLevel = 1;
+
+        function updateAllZooms() {
+            document.querySelectorAll('.scheme-img').forEach((img) => {
+                if (!img.naturalWidth || !img.naturalHeight) return;
+                img.style.width = `${img.naturalWidth * zoomLevel}px`;
+                img.style.height = `${img.naturalHeight * zoomLevel}px`;
+            });
+
+            document.querySelectorAll('.zoom-level').forEach((label) => {
+                label.textContent = `${Math.round(zoomLevel * 100)}%`;
+            });
+        }
+
+        function zoomIn() {
+            zoomLevel = Math.min(zoomLevel * 1.25, 5);
+            updateAllZooms();
+        }
+
+        function zoomOut() {
+            zoomLevel = Math.max(zoomLevel / 1.25, 0.1);
+            updateAllZooms();
+        }
+
+        function zoomReset() {
+            zoomLevel = 1;
+            updateAllZooms();
+        }
+
+        function showTab(name, btn) {
+            document.querySelectorAll('.tab-content')
+                .forEach((tab) => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn')
+                .forEach((b) => b.classList.remove('active'));
+
+            const activeTab = document.getElementById(name);
+            if (activeTab) activeTab.classList.add('active');
+            btn.classList.add('active');
+        }
+    </script>
 </body>
 </html>

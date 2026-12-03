@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рисование для детей</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Cormorant+Garamond:wght@300;400;500&family=EB+Garamond:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #f5f9f3 0%, #f0f5e9 100%);
+            color: #4a5d4a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Кнопка назад */
+        .back-button-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            text-decoration: none;
+            color: #6b8c6b;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(155, 188, 155, 0.3);
+            box-shadow: 0 4px 15px rgba(107, 140, 107, 0.1);
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateX(-3px);
+            box-shadow: 0 6px 20px rgba(107, 140, 107, 0.15);
+            color: #5a7a5a;
+        }
+
+        /* Основной контент */
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 100px 20px 40px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .title-container {
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 800px;
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            font-weight: 400;
+            color: #6b8c6b;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(107, 140, 107, 0.1);
+        }
+
+        .divider {
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #9bbc9b, transparent);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        .subtitle {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.4rem;
+            color: #7a9a7a;
+            font-weight: 300;
+            letter-spacing: 0.8px;
+        }
+
+        /* Кнопки выбора рисунков - В ОДИН РЯД */
+        .drawing-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            width: 100%;
+            max-width: 1400px;
+            margin-top: 40px;
+        }
+
+        .drawing-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px 25px;
+            text-decoration: none;
+            color: #4a5d4a;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(107, 140, 107, 0.1);
+            border: 1px solid rgba(155, 188, 155, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            min-height: 350px;
+            backdrop-filter: blur(5px);
+        }
+
+        .drawing-btn:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(107, 140, 107, 0.15);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .btn-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(155, 188, 155, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .drawing-btn:hover .btn-overlay {
+            opacity: 1;
+        }
+
+        .drawing-icon {
+            font-size: 4.5rem;
+            margin-bottom: 30px;
+            width: 130px;
+            height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .drawing-btn:hover .drawing-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Цвета для кнопок */
+        .btn-bear .drawing-icon {
+            background: linear-gradient(135deg, #ffcc99 0%, #ff9966 100%);
+            color: #8b4513;
+            box-shadow: 0 4px 20px rgba(139, 69, 19, 0.15);
+        }
+
+        .btn-bunny .drawing-icon {
+            background: linear-gradient(135deg, #ffccff 0%, #ff99ff 100%);
+            color: #993366;
+            box-shadow: 0 4px 20px rgba(153, 51, 102, 0.15);
+        }
+
+        .btn-car .drawing-icon {
+            background: linear-gradient(135deg, #99ccff 0%, #6699ff 100%);
+            color: #003366;
+            box-shadow: 0 4px 20px rgba(0, 51, 102, 0.15);
+        }
+
+        .btn-flower .drawing-icon {
+            background: linear-gradient(135deg, #ff99cc 0%, #ff6699 100%);
+            color: #990033;
+            box-shadow: 0 4px 20px rgba(153, 0, 51, 0.15);
+        }
+
+        .drawing-text {
+            text-align: center;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .drawing-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: #4a5d4a;
+        }
+
+        .drawing-text p {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.1rem;
+            color: #7a9a7a;
+            line-height: 1.6;
+            font-weight: 300;
+            margin-bottom: 15px;
+        }
+
+        .step-count {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(155, 188, 155, 0.1);
+            border-radius: 15px;
+            font-size: 0.9rem;
+            color: #6b8c6b;
+            margin-top: 10px;
+        }
+
+        /* Инструкция */
+        .instructions {
+            margin-top: 60px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(107, 140, 107, 0.1);
+            border: 1px solid rgba(155, 188, 155, 0.2);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .instructions h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #6b8c6b;
+            margin-bottom: 15px;
+        }
+
+        .instructions p {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.2rem;
+            color: #7a9a7a;
+            line-height: 1.6;
+        }
+
+        /* Декоративные элементы */
+        .decorations {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .decoration {
+            position: absolute;
+            opacity: 0.1;
+        }
+
+        .pencil-1 {
+            width: 80px;
+            height: 10px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            border-radius: 5px;
+            top: 15%;
+            left: 5%;
+            transform: rotate(45deg);
+        }
+
+        .pencil-2 {
+            width: 10px;
+            height: 60px;
+            background: linear-gradient(to bottom, #4ecdc4, #44a08d);
+            border-radius: 5px;
+            bottom: 20%;
+            right: 8%;
+            transform: rotate(-15deg);
+        }
+
+        .brush-1 {
+            width: 60px;
+            height: 15px;
+            background: linear-gradient(45deg, #ffd166, #ffb347);
+            border-radius: 7px;
+            top: 25%;
+            right: 12%;
+            transform: rotate(-30deg);
+        }
+
+        /* Подвал */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(155, 188, 155, 0.1);
+            border-top: 1px solid rgba(155, 188, 155, 0.2);
+            margin-top: 60px;
+            width: 100%;
+        }
+
+        .footer p {
+            font-family: 'EB Garamond', serif;
+            font-size: 1rem;
+            color: #7a9a7a;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1200px) {
+            .drawing-buttons-grid {
+                grid-template-columns: repeat(2, 1fr);
+                max-width: 900px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 3rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .drawing-buttons-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                gap: 20px;
+            }
+
+            .drawing-btn {
+                padding: 30px 20px;
+                min-height: 300px;
+            }
+
+            .drawing-icon {
+                font-size: 4rem;
+                width: 110px;
+                height: 110px;
+                margin-bottom: 25px;
+            }
+
+            .drawing-text h3 {
+                font-size: 1.6rem;
+            }
+
+            .drawing-text p {
+                font-size: 1rem;
+            }
+
+            .instructions {
+                padding: 20px;
+                margin-top: 40px;
+            }
+
+            .instructions h2 {
+                font-size: 1.6rem;
+            }
+
+            .instructions p {
+                font-size: 1.1rem;
+            }
+
+            .back-btn {
+                padding: 10px 16px;
+                font-size: 1.1rem;
+            }
+
+            .back-button-container {
+                top: 15px;
+                left: 15px;
+            }
+
+            .container {
+                padding: 80px 15px 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .drawing-btn {
+                padding: 25px 15px;
+                min-height: 280px;
+            }
+
+            .drawing-icon {
+                font-size: 3.5rem;
+                width: 100px;
+                height: 100px;
+                margin-bottom: 20px;
+            }
+
+            .drawing-text h3 {
+                font-size: 1.4rem;
+            }
+
+            .back-btn {
+                padding: 8px 14px;
+                font-size: 1rem;
+            }
+
+            .back-btn span {
+                display: none;
+            }
+
+            .back-btn i {
+                font-size: 1.2rem;
+            }
+
+            .footer p {
+                font-size: 0.9rem;
+            }
+
+            /* Скрываем декорации на маленьких экранах */
+            .pencil-1, .pencil-2, .brush-1 {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Кнопка назад -->
+    <div class="back-button-container">
+        <a href="#" class="back-btn" onclick="history.back()">
+            <i class="fas fa-chevron-left"></i>
+            <span>Назад</span>
+        </a>
+    </div>
+
+    <!-- Декоративные элементы -->
+    <div class="decorations">
+        <div class="decoration pencil-1"></div>
+        <div class="decoration pencil-2"></div>
+        <div class="decoration brush-1"></div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <div class="title-container">
+            <h1 class="title">Учимся рисовать</h1>
+            <div class="divider"></div>
+            <p class="subtitle">Поэтапное рисование для детей</p>
+        </div>
+
+        <!-- Кнопки выбора рисунков - В ОДИН РЯД -->
+        <div class="drawing-buttons-grid">
+            <!-- Медвежонок -->
+            <a href="bear" class="drawing-btn btn-bear">
+                <div class="drawing-icon">
+                    <i class="fas fa-bear"></i>
+                </div>
+                <div class="drawing-text">
+                    <h3>Медвежонок</h3>
+                    <p>Научитесь рисовать милого медвежонка. Простые шаги, понятные даже малышам!</p>
+                    <div class="step-count">8 шагов</div>
+                </div>
+                <div class="btn-overlay"></div>
+            </a>
+
+            <!-- Зайчик -->
+            <a href="bunny" class="drawing-btn btn-bunny">
+                <div class="drawing-icon">
+                    <!-- Используем несколько вариантов иконок для зайчика -->
+                    <i class="fas fa-paw"></i>
+                </div>
+                <div class="drawing-text">
+                    <h3>Зайчик</h3>
+                    <p>Нарисуйте пушистого зайчика с длинными ушками. Яркие цвета и весёлый характер!</p>
+                    <div class="step-count">9 шагов</div>
+                </div>
+                <div class="btn-overlay"></div>
+            </a>
+
+            <!-- Машинка -->
+            <a href="car" class="drawing-btn btn-car">
+                <div class="drawing-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="drawing-text">
+                    <h3>Машинка</h3>
+                    <p>Создайте свою собственную красную машинку. Колёса, фары, двери - всё как у настоящей!</p>
+                    <div class="step-count">9 шагов</div>
+                </div>
+                <div class="btn-overlay"></div>
+            </a>
+
+            <!-- Цветочек -->
+            <a href="flower" class="drawing-btn btn-flower">
+                <div class="drawing-icon">
+                    <!-- Используем несколько вариантов иконок для цветка -->
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div class="drawing-text">
+                    <h3>Цветочек</h3>
+                    <p>Нарисуйте красивый цветок с лепестками и листьями. Добавьте солнышко и травку!</p>
+                    <div class="step-count">9 шагов</div>
+                </div>
+                <div class="btn-overlay"></div>
+            </a>
+        </div>
+
+        <!-- Инструкция -->
+        <div class="instructions">
+            <h2>Как это работает?</h2>
+            <p>
+                Выберите рисунок, который хотите нарисовать. Каждый рисунок разбит на простые шаги.
+                Нажимайте на цифры по порядку, чтобы добавлять новые части рисунка. Можно использовать
+                кнопки "Вперед" и "Назад" или клавиши со стрелками на клавиатуре. Когда дойдёте до
+                последнего шага, рисунок раскрасится в яркие цвета!
+            </p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Nitochka Kids © 2024 — Учимся рисовать с удовольствием</p>
+    </footer>
+
+    <script>
+        // Предзагрузка иконок для лучшего отображения
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Иконки загружены:');
+            console.log('🐻 Медвежонок: fas fa-bear');
+            console.log('🐰 Зайчик: fas fa-paw (альтернатива для зайчика)');
+            console.log('🚗 Машинка: fas fa-car');
+            console.log('🌱 Цветочек: fas fa-seedling (росток как символ цветка)');
+
+            // Проверяем доступность иконок
+            const icons = document.querySelectorAll('.drawing-icon i');
+            icons.forEach(icon => {
+                console.log(`Иконка: ${icon.className}, доступна: ${icon.offsetWidth > 0}`);
+            });
+
+            // Если иконка медведя не отображается, заменяем её
+            const bearIcon = document.querySelector('.btn-bear .drawing-icon i');
+            if (bearIcon.offsetWidth === 0) {
+                console.log('Иконка медведя не загружена, заменяем на другую...');
+                bearIcon.className = 'fas fa-paw';
+            }
+        });
+    </script>
+</body>
+</html>

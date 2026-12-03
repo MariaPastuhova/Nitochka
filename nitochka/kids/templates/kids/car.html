@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учимся рисовать машину</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Cormorant+Garamond:wght@300;400;500&family=EB+Garamond:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
+            color: #4a5d7a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Кнопка назад */
+        .back-button-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            text-decoration: none;
+            color: #6b7c9b;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(155, 175, 188, 0.3);
+            box-shadow: 0 4px 15px rgba(107, 124, 155, 0.1);
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateX(-3px);
+            box-shadow: 0 6px 20px rgba(107, 124, 155, 0.15);
+            color: #5a6a8a;
+        }
+
+        /* Основной контент */
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 100px 20px 40px;
+            flex: 1;
+        }
+
+        .title-container {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 400;
+            color: #4a6b9b;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.4rem;
+            color: #6b7c9b;
+            font-weight: 300;
+        }
+
+        /* Основная область */
+        .drawing-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        @media (min-width: 900px) {
+            .drawing-area {
+                flex-direction: row;
+                align-items: flex-start;
+                justify-content: center;
+            }
+        }
+
+        /* Холст для рисования */
+        .canvas-container {
+            flex: 1;
+            max-width: 500px;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(74, 107, 155, 0.15);
+            border: 2px solid rgba(155, 175, 188, 0.2);
+        }
+
+        #drawingCanvas {
+            width: 100%;
+            height: 400px;
+            display: block;
+            background: #f5f9ff;
+            border-radius: 10px;
+        }
+
+        /* Панель управления */
+        .controls {
+            flex: 1;
+            max-width: 400px;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(74, 107, 155, 0.15);
+            border: 2px solid rgba(155, 175, 188, 0.2);
+        }
+
+        .step-info {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .step-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #4a5d7a;
+            margin-bottom: 10px;
+        }
+
+        .step-description {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.2rem;
+            color: #6b7c9b;
+        }
+
+        /* Кнопки шагов */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .step-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 10px;
+            background: #f0f5ff;
+            border: 2px solid #d4e0f8;
+            border-radius: 15px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: #5a6a8a;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            min-height: 80px;
+        }
+
+        .step-btn:hover {
+            background: #e6efff;
+            transform: translateY(-2px);
+        }
+
+        .step-btn.active {
+            background: #9bb4d9;
+            color: white;
+            border-color: #7a9ac9;
+            box-shadow: 0 4px 15px rgba(107, 140, 187, 0.2);
+        }
+
+        .step-btn.completed {
+            background: #7a9ac9;
+            color: white;
+            border-color: #6b8cbb;
+        }
+
+        .step-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .step-text {
+            font-size: 0.9rem;
+        }
+
+        /* Кнопки управления */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .action-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-prev {
+            background: #f0f5ff;
+            color: #5a6a8a;
+            border: 2px solid #d4e0f8;
+        }
+
+        .btn-next {
+            background: #7a9ac9;
+            color: white;
+            border: 2px solid #6b8cbb;
+        }
+
+        .btn-reset {
+            background: #f5f9ff;
+            color: #6b7c9b;
+            border: 2px solid #d4e0f8;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(107, 140, 187, 0.2);
+        }
+
+        /* Инструкция */
+        .instructions {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f5f9ff;
+            border-radius: 15px;
+            border-left: 4px solid #7a9ac9;
+        }
+
+        .instructions h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #4a5d7a;
+            margin-bottom: 10px;
+        }
+
+        .instructions p {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.1rem;
+            color: #6b7c9b;
+            line-height: 1.5;
+        }
+
+        /* Декоративные элементы */
+        .decoration {
+            position: absolute;
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        .wheel-1 {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #9bb4d9, #7a9ac9);
+            top: 20%;
+            right: 8%;
+        }
+
+        .wheel-2 {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #7a9ac9, #6b8cbb);
+            bottom: 25%;
+            left: 10%;
+        }
+
+        .road-line {
+            width: 100px;
+            height: 10px;
+            background: linear-gradient(90deg, transparent, #9bb4d9, transparent);
+            bottom: 15%;
+            right: 15%;
+            border-radius: 5px;
+        }
+
+        /* Подвал */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(155, 175, 188, 0.1);
+            border-top: 1px solid rgba(155, 175, 188, 0.2);
+            margin-top: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer p {
+            font-family: 'EB Garamond', serif;
+            font-size: 1rem;
+            color: #6b7c9b;
+            font-weight: 300;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 900px) {
+            .container {
+                padding: 80px 15px 30px;
+            }
+
+            .title {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .action-buttons {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .step-btn {
+                min-height: 70px;
+            }
+
+            .back-btn span {
+                display: none;
+            }
+
+            .title {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Кнопка назад -->
+    <div class="back-button-container">
+        <a href="#" class="back-btn" onclick="history.back()">
+            <i class="fas fa-chevron-left"></i>
+            <span>Назад</span>
+        </a>
+    </div>
+
+    <!-- Декоративные элементы -->
+    <div class="decoration wheel-1"></div>
+    <div class="decoration wheel-2"></div>
+    <div class="decoration road-line"></div>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <div class="title-container">
+            <h1 class="title">Учимся рисовать машину</h1>
+            <p class="subtitle">Поэтапное рисование для детей</p>
+        </div>
+
+        <div class="drawing-area">
+            <!-- Холст для рисования -->
+            <div class="canvas-container">
+                <canvas id="drawingCanvas" width="500" height="400"></canvas>
+            </div>
+
+            <!-- Панель управления -->
+            <div class="controls">
+                <div class="step-info">
+                    <h2 class="step-title">Шаг 1: Кузов</h2>
+                    <p class="step-description">Нарисуйте основную форму кузова</p>
+                </div>
+
+                <!-- Кнопки шагов -->
+                <div class="steps-grid">
+                    <button class="step-btn active" data-step="1">
+                        <span class="step-number">1</span>
+                        <span class="step-text">Кузов</span>
+                    </button>
+                    <button class="step-btn" data-step="2">
+                        <span class="step-number">2</span>
+                        <span class="step-text">Крыша</span>
+                    </button>
+                    <button class="step-btn" data-step="3">
+                        <span class="step-number">3</span>
+                        <span class="step-text">Колёса</span>
+                    </button>
+                    <button class="step-btn" data-step="4">
+                        <span class="step-number">4</span>
+                        <span class="step-text">Окна</span>
+                    </button>
+                    <button class="step-btn" data-step="5">
+                        <span class="step-number">5</span>
+                        <span class="step-text">Фары</span>
+                    </button>
+                    <button class="step-btn" data-step="6">
+                        <span class="step-number">6</span>
+                        <span class="step-text">Двери</span>
+                    </button>
+                    <button class="step-btn" data-step="7">
+                        <span class="step-number">7</span>
+                        <span class="step-text">Ручки</span>
+                    </button>
+                    <button class="step-btn" data-step="8">
+                        <span class="step-number">8</span>
+                        <span class="step-text">Решётка</span>
+                    </button>
+                    <button class="step-btn" data-step="9">
+                        <span class="step-number">9</span>
+                        <span class="step-text">Раскрасить</span>
+                    </button>
+                </div>
+
+                <!-- Кнопки управления -->
+                <div class="action-buttons">
+                    <button class="action-btn btn-prev" id="prevBtn">
+                        <i class="fas fa-arrow-left"></i> Назад
+                    </button>
+                    <button class="action-btn btn-next" id="nextBtn">
+                        Вперед <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="action-btn btn-reset" id="resetBtn">
+                        <i class="fas fa-redo"></i> Заново
+                    </button>
+                </div>
+
+                <!-- Инструкция -->
+                <div class="instructions">
+                    <h3>Как рисовать машину:</h3>
+                    <p>Нажимайте на цифры по порядку от 1 до 9. Каждый шаг добавляет новую часть автомобиля. На 9-м шаге машина раскрасится в яркий красный цвет!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Nitochka Kids © 2024 — Учимся рисовать с удовольствием</p>
+    </footer>
+
+    <script>
+        // Инициализация canvas
+        const canvas = document.getElementById('drawingCanvas');
+        const ctx = canvas.getContext('2d');
+        const stepButtons = document.querySelectorAll('.step-btn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const stepTitle = document.querySelector('.step-title');
+        const stepDescription = document.querySelector('.step-description');
+
+        let currentStep = 1;
+        const totalSteps = 9;
+
+        // Описания шагов
+        const stepDescriptions = {
+            1: { title: "Шаг 1: Кузов", desc: "Нарисуйте основную форму кузова" },
+            2: { title: "Шаг 2: Крыша", desc: "Добавьте линию крыши" },
+            3: { title: "Шаг 3: Колёса", desc: "Нарисуйте четыре колеса" },
+            4: { title: "Шаг 4: Окна", desc: "Добавьте лобовое и боковые окна" },
+            5: { title: "Шаг 5: Фары", desc: "Нарисуйте передние и задние фары" },
+            6: { title: "Шаг 6: Двери", desc: "Добавьте линии дверей" },
+            7: { title: "Шаг 7: Ручки", desc: "Нарисуйте дверные ручки" },
+            8: { title: "Шаг 8: Решётка", desc: "Добавьте решётку радиатора" },
+            9: { title: "Шаг 9: Раскрасить", desc: "Раскрасьте машину" }
+        };
+
+        // Очистка canvas
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        // Рисование шага
+        function drawStep(step) {
+            clearCanvas();
+
+            // Рисуем все предыдущие шаги
+            for (let i = 1; i <= step; i++) {
+                drawPart(i);
+            }
+        }
+
+        // Рисование частей машины
+        function drawPart(part) {
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#4a5d7a';
+            ctx.fillStyle = 'transparent';
+
+            switch(part) {
+                case 1: // Кузов
+                    ctx.beginPath();
+                    // Нижняя часть кузова
+                    ctx.moveTo(150, 250);
+                    ctx.lineTo(350, 250);
+                    // Задний бампер
+                    ctx.lineTo(340, 230);
+                    // Задняя часть крыши
+                    ctx.lineTo(320, 180);
+                    // Крыша (прямая часть)
+                    ctx.lineTo(220, 180);
+                    // Передняя часть крыши
+                    ctx.lineTo(200, 200);
+                    // Капот
+                    ctx.lineTo(180, 200);
+                    // Передний бампер
+                    ctx.lineTo(160, 230);
+                    ctx.closePath();
+                    ctx.stroke();
+                    break;
+
+                case 2: // Крыша и окна
+                    // Линия разделения окон
+                    ctx.beginPath();
+                    ctx.moveTo(220, 180);
+                    ctx.lineTo(320, 180);
+                    ctx.stroke();
+                    break;
+
+                case 3: // Колёса
+                    // Заднее левое колесо
+                    ctx.beginPath();
+                    ctx.arc(200, 250, 25, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    // Заднее правое колесо
+                    ctx.beginPath();
+                    ctx.arc(300, 250, 25, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    // Диски колёс
+                    ctx.fillStyle = '#9bb4d9';
+                    // Левый диск
+                    ctx.beginPath();
+                    ctx.arc(200, 250, 12, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Правый диск
+                    ctx.beginPath();
+                    ctx.arc(300, 250, 12, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                    break;
+
+                case 4: // Окна
+                    ctx.fillStyle = '#a8c9e8';
+                    // Лобовое стекло
+                    ctx.beginPath();
+                    ctx.moveTo(200, 200);
+                    ctx.lineTo(220, 180);
+                    ctx.lineTo(320, 180);
+                    ctx.lineTo(340, 200);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Разделитель окон
+                    ctx.beginPath();
+                    ctx.moveTo(270, 180);
+                    ctx.lineTo(270, 200);
+                    ctx.stroke();
+                    break;
+
+                case 5: // Фары
+                    ctx.fillStyle = '#ffd700';
+                    // Передняя левая фара
+                    ctx.beginPath();
+                    ctx.arc(160, 225, 8, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Передняя правая фара
+                    ctx.beginPath();
+                    ctx.arc(340, 225, 8, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Задние фонари
+                    ctx.fillStyle = '#ff3333';
+                    // Левый задний фонарь
+                    ctx.beginPath();
+                    ctx.arc(150, 240, 6, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Правый задний фонарь
+                    ctx.beginPath();
+                    ctx.arc(350, 240, 6, 0, Math.PI * 2);
+                    ctx.fill();
+                    break;
+
+                case 6: // Двери
+                    // Линия передней двери
+                    ctx.beginPath();
+                    ctx.moveTo(240, 250);
+                    ctx.lineTo(240, 200);
+                    ctx.stroke();
+
+                    // Линия задней двери
+                    ctx.beginPath();
+                    ctx.moveTo(280, 250);
+                    ctx.lineTo(280, 200);
+                    ctx.stroke();
+                    break;
+
+                case 7: // Ручки
+                    ctx.fillStyle = '#4a5d7a';
+                    // Передняя ручка
+                    ctx.beginPath();
+                    ctx.arc(235, 220, 4, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Задняя ручка
+                    ctx.beginPath();
+                    ctx.arc(275, 220, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                    break;
+
+                case 8: // Решётка радиатора
+                    // Основная решётка
+                    ctx.fillStyle = '#333333';
+                    ctx.beginPath();
+                    ctx.rect(170, 205, 60, 15);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Вертикальные полосы решётки
+                    ctx.strokeStyle = '#666666';
+                    ctx.lineWidth = 2;
+                    for (let i = 0; i < 5; i++) {
+                        ctx.beginPath();
+                        ctx.moveTo(175 + i * 12, 205);
+                        ctx.lineTo(175 + i * 12, 220);
+                        ctx.stroke();
+                    }
+                    ctx.lineWidth = 3;
+                    ctx.strokeStyle = '#4a5d7a';
+                    break;
+
+                case 9: // Раскрасить
+                    // Заливаем кузов красным цветом
+                    ctx.fillStyle = '#ff3333';
+                    ctx.beginPath();
+                    ctx.moveTo(150, 250);
+                    ctx.lineTo(350, 250);
+                    ctx.lineTo(340, 230);
+                    ctx.lineTo(320, 180);
+                    ctx.lineTo(220, 180);
+                    ctx.lineTo(200, 200);
+                    ctx.lineTo(180, 200);
+                    ctx.lineTo(160, 230);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Колёса (чёрные)
+                    ctx.fillStyle = '#333333';
+                    ctx.beginPath();
+                    ctx.arc(200, 250, 25, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.arc(300, 250, 25, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Диски колёс (серебристые)
+                    ctx.fillStyle = '#cccccc';
+                    ctx.beginPath();
+                    ctx.arc(200, 250, 12, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.arc(300, 250, 12, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Окна (голубые)
+                    ctx.fillStyle = '#a8c9e8';
+                    ctx.beginPath();
+                    ctx.moveTo(200, 200);
+                    ctx.lineTo(220, 180);
+                    ctx.lineTo(320, 180);
+                    ctx.lineTo(340, 200);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Разделитель окон
+                    ctx.beginPath();
+                    ctx.moveTo(270, 180);
+                    ctx.lineTo(270, 200);
+                    ctx.stroke();
+
+                    // Фары (жёлтые)
+                    ctx.fillStyle = '#ffd700';
+                    ctx.beginPath();
+                    ctx.arc(160, 225, 8, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.arc(340, 225, 8, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Задние фонари (красные)
+                    ctx.fillStyle = '#ff3333';
+                    ctx.beginPath();
+                    ctx.arc(150, 240, 6, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.arc(350, 240, 6, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Двери (линии)
+                    ctx.beginPath();
+                    ctx.moveTo(240, 250);
+                    ctx.lineTo(240, 200);
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.moveTo(280, 250);
+                    ctx.lineTo(280, 200);
+                    ctx.stroke();
+
+                    // Ручки (серебристые)
+                    ctx.fillStyle = '#cccccc';
+                    ctx.beginPath();
+                    ctx.arc(235, 220, 4, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.arc(275, 220, 4, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Решётка (тёмно-серая)
+                    ctx.fillStyle = '#333333';
+                    ctx.beginPath();
+                    ctx.rect(170, 205, 60, 15);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Вертикальные полосы решётки
+                    ctx.strokeStyle = '#666666';
+                    ctx.lineWidth = 2;
+                    for (let i = 0; i < 5; i++) {
+                        ctx.beginPath();
+                        ctx.moveTo(175 + i * 12, 205);
+                        ctx.lineTo(175 + i * 12, 220);
+                        ctx.stroke();
+                    }
+                    ctx.lineWidth = 3;
+                    break;
+            }
+        }
+
+        // Обновление UI
+        function updateUI() {
+            // Обновляем кнопки
+            stepButtons.forEach(btn => {
+                const step = parseInt(btn.dataset.step);
+                btn.classList.remove('active', 'completed');
+
+                if (step === currentStep) {
+                    btn.classList.add('active');
+                } else if (step < currentStep) {
+                    btn.classList.add('completed');
+                }
+            });
+
+            // Обновляем текст
+            stepTitle.textContent = stepDescriptions[currentStep].title;
+            stepDescription.textContent = stepDescriptions[currentStep].desc;
+
+            // Обновляем кнопки навигации
+            prevBtn.disabled = currentStep === 1;
+            nextBtn.disabled = currentStep === totalSteps;
+            prevBtn.style.opacity = prevBtn.disabled ? '0.5' : '1';
+            nextBtn.style.opacity = nextBtn.disabled ? '0.5' : '1';
+
+            // Рисуем текущий шаг
+            drawStep(currentStep);
+        }
+
+        // Обработчики событий для кнопок шагов
+        stepButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentStep = parseInt(btn.dataset.step);
+                updateUI();
+            });
+        });
+
+        // Кнопка "Назад"
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 1) {
+                currentStep--;
+                updateUI();
+            }
+        });
+
+        // Кнопка "Вперед"
+        nextBtn.addEventListener('click', () => {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateUI();
+            }
+        });
+
+        // Кнопка "Заново"
+        resetBtn.addEventListener('click', () => {
+            currentStep = 1;
+            updateUI();
+        });
+
+        // Инициализация
+        updateUI();
+
+        // Поддержка клавиатуры
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' && currentStep > 1) {
+                currentStep--;
+                updateUI();
+            } else if (e.key === 'ArrowRight' && currentStep < totalSteps) {
+                currentStep++;
+                updateUI();
+            } else if (e.key === 'Home') {
+                currentStep = 1;
+                updateUI();
+            }
+        });
+    </script>
+</body>
+</html>

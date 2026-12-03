@@ -3,14 +3,17 @@
 
 {% block content %}
 <div class="container">
+
     <div class="title-container">
-        <h1 class="title">Nitochka</h1>
+        <div class="logo-container">
+            <img src="{% static 'main/img/logo1.png' %}" alt="Nitochka Logo" class="site-logo">
+        </div>
         <div class="divider"></div>
         <p class="subtitle">Искусство создания прекрасного</p>
     </div>
 
     <div class="buttons-grid">
-        <a href="#" class="main-btn btn-patterns">
+        <a href="{% url 'patterns' %}" class="main-btn btn-patterns">
             <div class="btn-icon">
                 <i class="fas fa-cut"></i>
             </div>
@@ -39,6 +42,22 @@
             <div class="btn-text">
                 <h3>Вязание</h3>
                 <p>Уютные творения своими руками</p>
+            </div>
+            <div class="btn-overlay"></div>
+        </a>
+    </div>
+
+    <div class="kids-button-container">
+        <a href="{% url 'first_kids' %}" class="compact-btn btn-kids">
+            <div class="compact-btn-icon">
+                <i class="fas fa-child"></i>
+            </div>
+            <div class="compact-btn-text">
+                <span class="compact-btn-title">Для маленьких мастерят</span>
+                <span class="compact-btn-subtitle">Проекты для детей и начинающих</span>
+            </div>
+            <div class="btn-arrow">
+                <i class="fas fa-chevron-right"></i>
             </div>
             <div class="btn-overlay"></div>
         </a>
