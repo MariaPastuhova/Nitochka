@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Советы по рукоделию | Nitochka</title>
+    <!-- Подключаем шрифты как на основном сайте -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            min-height: 100%;
+            overflow-y: auto;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #fef9f3 0%, #f7f1e9 100%);
+            color: #5d4037;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('/static/main/img/pic.png') repeat;
+            background-size: 300px auto;
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 61%;
+            left: 50%;
+            width: 160vw;
+            height: 80vh;
+            background: url('/static/main/img/pic_u.png');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            pointer-events: none;
+            z-index: -1;
+            transform: translate(-50%, -50%);
+            opacity: 0.3;
+        }
+
+        .page-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Заголовок страницы */
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 500;
+            color: #5d4037;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.3rem;
+            color: #a1887f;
+            font-weight: 300;
+        }
+
+        .divider {
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4b8a7, transparent);
+            margin: 20px auto;
+        }
+
+        /* Основная карточка */
+        .advice-card {
+            background: #ffffff;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(139, 115, 85, 0.15);
+            margin-bottom: 30px;
+            border: 1px solid rgba(212, 184, 167, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Форма */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 12px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #5d4037;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 20px;
+            border: 2px solid #e8d8c5;
+            border-radius: 20px;
+            font-family: 'EB Garamond', serif;
+            font-size: 1.1rem;
+            resize: vertical;
+            transition: all 0.3s;
+            background: #fef9f3;
+            color: #5d4037;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #c8a992;
+            box-shadow: 0 0 0 4px rgba(200, 169, 146, 0.1);
+        }
+
+        textarea::placeholder {
+            color: #d4b8a7;
+            font-style: italic;
+        }
+
+        .btn-ask {
+            background: linear-gradient(135deg, #d4b8a7 0%, #c8a992 100%);
+            color: #ffffff;
+            border: none;
+            padding: 16px 40px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(200, 169, 146, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-ask:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(200, 169, 146, 0.4);
+        }
+
+        .btn-ask:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-ask i {
+            font-size: 1.2rem;
+        }
+
+        /* Загрузка */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background: #fef9f3;
+            border-radius: 20px;
+            margin-top: 30px;
+        }
+
+        .spinner {
+            border: 4px solid #f0e2d1;
+            border-top: 4px solid #c8a992;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading p {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.2rem;
+            color: #8b7355;
+        }
+
+        /* Результат */
+        .result {
+            background: #fef9f3;
+            border-radius: 25px;
+            padding: 30px;
+            margin-top: 30px;
+            border: 2px solid #e8d8c5;
+        }
+
+        .result h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 500;
+            color: #5d4037;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topic-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #e8d8c5;
+            color: #5d4037;
+            border-radius: 30px;
+            font-family: 'EB Garamond', serif;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .advice-section {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 1px solid #f0e2d1;
+        }
+
+        .advice-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #5d4037;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .advice-section p {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #7d6b58;
+            white-space: pre-line;
+        }
+
+        .materials-box {
+            background: #fef9f3;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px dashed #d4b8a7;
+        }
+
+        .tips-box {
+            background: #fff3e0;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 5px solid #ffb74d;
+        }
+
+        .warnings-box {
+            background: #ffebee;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 5px solid #ef5350;
+        }
+
+        .created-date {
+            font-family: 'EB Garamond', serif;
+            font-size: 0.9rem;
+            color: #d4b8a7;
+            margin-top: 20px;
+            text-align: right;
+        }
+
+        /* Сообщения */
+        .alerts {
+            margin-bottom: 25px;
+        }
+
+        .alert {
+            padding: 16px 20px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            font-family: 'EB Garamond', serif;
+            font-size: 1.1rem;
+        }
+
+        .alert-error {
+            background: #ffebee;
+            color: #c62828;
+            border-left: 5px solid #c62828;
+        }
+
+        .alert-success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-left: 5px solid #2e7d32;
+        }
+
+        .alert-warning {
+            background: #fff3e0;
+            color: #ef6c00;
+            border-left: 5px solid #ef6c00;
+        }
+
+        /* Примеры запросов */
+        .examples-section {
+            margin-top: 30px;
+        }
+
+        .examples-section h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #5d4037;
+            margin-bottom: 15px;
+        }
+
+        .examples-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .example-chip {
+            background: #ffffff;
+            padding: 10px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            border: 1px solid #e8d8c5;
+            transition: all 0.3s;
+            font-family: 'EB Garamond', serif;
+            font-size: 1rem;
+            color: #7d6b58;
+        }
+
+        .example-chip:hover {
+            background: #d4b8a7;
+            color: white;
+            border-color: #d4b8a7;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 184, 167, 0.3);
+        }
+
+        /* История */
+        .history-section {
+            background: #ffffff;
+            border-radius: 25px;
+            padding: 30px;
+            margin-top: 30px;
+            border: 1px solid rgba(212, 184, 167, 0.3);
+        }
+
+        .history-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #5d4037;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .history-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .history-item {
+            background: #fef9f3;
+            border-radius: 15px;
+            padding: 18px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #f0e2d1;
+        }
+
+        .history-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(139, 115, 85, 0.1);
+            border-color: #d4b8a7;
+        }
+
+        .history-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .history-item-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #5d4037;
+        }
+
+        .history-item-date {
+            font-family: 'EB Garamond', serif;
+            font-size: 0.9rem;
+            color: #a1887f;
+        }
+
+        .history-item-preview {
+            font-family: 'EB Garamond', serif;
+            font-size: 1rem;
+            color: #8b7355;
+            line-height: 1.4;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .page-wrapper {
+                padding: 20px 15px;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .page-header p {
+                font-size: 1.1rem;
+            }
+
+            .divider {
+                width: 150px;
+            }
+
+            .advice-card {
+                padding: 25px;
+            }
+
+            label {
+                font-size: 1.2rem;
+            }
+
+            .btn-ask {
+                padding: 14px 30px;
+                font-size: 1.2rem;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 1.6rem;
+            }
+
+            .advice-card {
+                padding: 20px;
+            }
+
+            .examples-grid {
+                flex-direction: column;
+            }
+
+            .example-chip {
+                text-align: center;
+            }
+
+            .history-item-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="container">
+            <div class="page-header">
+                <h1><i class="fas fa-lightbulb"></i> Советы по рукоделию</h1>
+                <div class="divider"></div>
+                <p>Спросите совета у GigaChat - как шить, вязать, вышивать, выбирать материалы</p>
+            </div>
+
+            <div class="advice-card">
+                <!-- Сообщения об ошибках -->
+                {% if messages %}
+                <div class="alerts">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <!-- Форма ввода -->
+                <form method="post" id="advice-form">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="query"><i class="fas fa-question-circle"></i> О чем хотите спросить?</label>
+                        <textarea
+                            id="query"
+                            name="query"
+                            rows="4"
+                            placeholder="Например: Как правильно обработать горловину трикотажного платья? Или: Какую пряжу выбрать для детского пледа?"
+                            required
+                        >{{ request.POST.query }}</textarea>
+                    </div>
+                    <button type="submit" id="submit-btn" class="btn-ask">
+                        <i class="fas fa-magic"></i> Спросить совет
+                    </button>
+                </form>
+
+                <!-- Индикатор загрузки -->
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>GigaChat думает над ответом...</p>
+                    <p><small>Обычно это занимает 10-20 секунд</small></p>
+                </div>
+
+                <!-- Результат от нейросети -->
+                {% if advice %}
+                <div class="result" id="result">
+                    <h2><i class="fas fa-check-circle" style="color: #8b7355;"></i> Совет эксперта</h2>
+
+                    {% if advice.topic %}
+                    <div class="topic-badge">
+                        <i class="fas fa-tag"></i> {{ advice.topic }}
+                    </div>
+                    {% endif %}
+
+                    {% if advice.recommendations %}
+                    <div class="advice-section">
+                        <h3><i class="fas fa-comment"></i> Рекомендации</h3>
+                        <p>{{ advice.recommendations|linebreaks }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if advice.materials %}
+                    <div class="materials-box">
+                        <h3><i class="fas fa-tshirt"></i> Материалы и инструменты</h3>
+                        <p>{{ advice.materials|linebreaks }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if advice.techniques %}
+                    <div class="advice-section">
+                        <h3><i class="fas fa-ruler"></i> Техники выполнения</h3>
+                        <p>{{ advice.techniques|linebreaks }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if advice.tips %}
+                    <div class="tips-box">
+                        <h3><i class="fas fa-lightbulb"></i> Полезные советы</h3>
+                        <p>{{ advice.tips|linebreaks }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if advice.warnings %}
+                    <div class="warnings-box">
+                        <h3><i class="fas fa-exclamation-triangle"></i> На что обратить внимание</h3>
+                        <p>{{ advice.warnings|linebreaks }}</p>
+                    </div>
+                    {% endif %}
+
+                    <div class="created-date">
+                        <i class="far fa-clock"></i> Получено: {% now "d.m.Y H:i" %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Примеры запросов -->
+                <div class="examples-section">
+                    <h4><i class="fas fa-lightbulb"></i> Примеры вопросов:</h4>
+                    <div class="examples-grid">
+                        <span class="example-chip" onclick="fillExample('Как правильно обработать горловину трикотажного платья?')">
+                            <i class="fas fa-tshirt"></i> Обработка горловины
+                        </span>
+                        <span class="example-chip" onclick="fillExample('Какую пряжу выбрать для детского пледа?')">
+                            <i class="fas fa-socks"></i> Пряжа для пледа
+                        </span>
+                        <span class="example-chip" onclick="fillExample('Какие нитки лучше для вышивки на джинсе?')">
+                            <i class="fas fa-th"></i> Вышивка на джинсе
+                        </span>
+                        <span class="example-chip" onclick="fillExample('Как втачать рукав в пройму, чтобы не было сборок?')">
+                            <i class="fas fa-cut"></i> Втачивание рукава
+                        </span>
+                        <span class="example-chip" onclick="fillExample('Чем отличается поперечное вязание от продольного?')">
+                            <i class="fas fa-socks"></i> Способы вязания
+                        </span>
+                        <span class="example-chip" onclick="fillExample('Как рассчитать расход ткани на платье?')">
+                            <i class="fas fa-calculator"></i> Расчет ткани
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- История последних запросов -->
+            {% if recent_advice %}
+            <div class="history-section">
+                <h3><i class="fas fa-history"></i> Последние запросы</h3>
+                <div class="history-list">
+                    {% for a in recent_advice %}
+                    <div class="history-item" onclick="loadAdvice({{ a.id }})">
+                        <div class="history-item-header">
+                            <span class="history-item-title">
+                                <i class="fas fa-question"></i> {{ a.topic|default:"Совет" }}
+                            </span>
+                            <span class="history-item-date">{{ a.created_at|date:"d.m.Y H:i" }}</span>
+                        </div>
+                        <div class="history-item-preview">
+                            {{ a.user_query|truncatechars:100 }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        // Показывать загрузку при отправке формы
+        document.getElementById('advice-form').addEventListener('submit', function() {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('submit-btn').disabled = true;
+            var result = document.getElementById('result');
+            if (result) {
+                result.style.display = 'none';
+            }
+        });
+
+        // Заполнить пример
+        function fillExample(text) {
+            document.getElementById('query').value = text;
+            document.getElementById('query').focus();
+        }
+
+        // Загрузить совет из истории
+        function loadAdvice(id) {
+            window.location.href = `?advice_id=${id}`;
+        }
+
+        // Если есть результат, скрываем загрузку
+        {% if advice %}
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('submit-btn').disabled = false;
+        {% endif %}
+    </script>
+</body>
+</html>

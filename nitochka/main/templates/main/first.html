@@ -6,14 +6,14 @@
 
     <div class="title-container">
         <div class="logo-container">
-            <img src="{% static 'main/img/logo1.png' %}" alt="Nitochka Logo" class="site-logo">
+            <img src="{% static 'main/img/logo1_rus.png' %}" alt="Nitochka Logo" class="site-logo">
         </div>
         <div class="divider"></div>
         <p class="subtitle">Искусство создания прекрасного</p>
     </div>
 
     <div class="buttons-grid">
-        <a href="{% url 'patterns' %}" class="main-btn btn-patterns">
+        <a href="{% url 'dressmaking:measurements_list' %}" class="main-btn btn-patterns">
             <div class="btn-icon">
                 <i class="fas fa-cut"></i>
             </div>

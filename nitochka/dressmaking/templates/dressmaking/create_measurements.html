@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Новые мерки - Dressmaking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=EB+Garamond:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        @media (min-width: 1025px) {
+            html, body {
+                overflow: auto;
+            }
+            body {
+                min-height: 100vh;
+            }
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #fef9f3 0%, #f7f1e9 100%);
+            color: #5d4037;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('/static/main/img/pic.png') repeat;
+            background-size: 300px auto;
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 61%;
+            left: 50%;
+            width: 160vw;
+            height: 80vh;
+            background: url('/static/main/img/pic_u.png');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            pointer-events: none;
+            z-index: -1;
+            transform: translate(-50%, -50%);
+            opacity: 0.3;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            height: 120px;
+            background: linear-gradient(to bottom, rgba(254, 249, 243, 0.95) 0%, rgba(247, 241, 233, 0.9) 100%);
+            backdrop-filter: blur(5px);
+        }
+
+        .back-button {
+            position: relative;
+            top: 45px;
+            left: 0;
+            z-index: 1001;
+        }
+
+        .btn-back {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #f5e9dc 0%, #e8d8c5 100%);
+            color: #7d6b58;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            min-width: 140px;
+            height: 50px;
+            border: 1px solid #e8d8c5;
+            box-shadow: 0 4px 15px rgba(93, 64, 55, 0.12);
+        }
+
+        .btn-back:hover {
+            background: linear-gradient(135deg, #e8d8c5 0%, #d4c4b4 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(93, 64, 55, 0.18);
+        }
+
+        .btn-back i {
+            font-size: 1.1rem;
+        }
+
+        .auth-buttons {
+            margin-left: auto;
+            align-self: flex-start;
+            margin-top: 20px;
+            display: flex;
+            gap: 20px;
+            padding: 25px;
+        }
+
+        .btn-auth {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            min-width: 140px;
+            height: 50px;
+            box-shadow: 0 4px 15px rgba(93, 64, 55, 0.12);
+        }
+
+        .profile-btn {
+            background: #f5f0e8;
+            color: #7d6b58;
+            border: 1px solid #e8d8c5;
+        }
+
+        .profile-btn:hover {
+            background: #e8d8c5;
+            transform: translateY(-3px);
+        }
+
+        .logout-btn {
+            background: #d4b8a7;
+            color: #ffffff;
+            border: 1px solid #c8a992;
+        }
+
+        .logout-btn:hover {
+            background: #c8a992;
+            transform: translateY(-3px);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 130px 20px 40px;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .form-container {
+            background: #ffffff;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(139, 115, 85, 0.1);
+            border: 1px solid rgba(232, 216, 197, 0.5);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 500;
+            color: #5d4037;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            font-family: 'EB Garamond', serif;
+            font-size: 1rem;
+            color: #a1887f;
+        }
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4b8a7, transparent);
+            margin: 20px auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #5d4037;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            font-family: 'EB Garamond', serif;
+            font-size: 1rem;
+            border: 1px solid #e8d8c5;
+            border-radius: 12px;
+            background: #fefaf5;
+            transition: all 0.3s ease;
+            color: #5d4037;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #d4b8a7;
+            box-shadow: 0 0 0 3px rgba(212, 184, 167, 0.2);
+            background: #ffffff;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .form-section {
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(212, 184, 167, 0.3);
+        }
+
+        .form-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #5d4037;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-section h3 i {
+            color: #d4b8a7;
+            font-size: 1.2rem;
+        }
+
+        .form-section .section-hint {
+            font-family: 'EB Garamond', serif;
+            font-size: 0.8rem;
+            color: #a1887f;
+            margin-top: 5px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #d4b8a7 0%, #c8a992 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(135deg, #c8a992 0%, #b89f8a 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(93, 64, 55, 0.18);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 4px 20px;
+            background: rgba(232, 216, 197, 0.2);
+            border-top: 1px solid rgba(212, 184, 167, 0.3);
+            margin-top: auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer p {
+            font-family: 'EB Garamond', serif;
+            font-size: 0.9rem;
+            color: #8b7355;
+        }
+
+        .errorlist {
+            list-style: none;
+            color: #c0392b;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            font-family: 'EB Garamond', serif;
+        }
+
+        .hint-text {
+            font-family: 'EB Garamond', serif;
+            font-size: 0.7rem;
+            color: #a1887f;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 900px) {
+            .form-row-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                height: 100px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .back-button {
+                position: static;
+                order: 1;
+                width: 100%;
+                text-align: center;
+                margin-bottom: 10px;
+            }
+
+            .btn-back {
+                display: inline-flex;
+                height: 42px;
+                font-size: 1rem;
+            }
+
+            .auth-buttons {
+                order: 2;
+                margin: 0;
+                padding: 0;
+            }
+
+            .main-content {
+                padding: 110px 15px 30px;
+            }
+
+            .form-container {
+                padding: 25px;
+            }
+
+            .form-row, .form-row-3 {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .form-header h1 {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-container {
+                padding: 20px;
+            }
+
+            .form-section h3 {
+                font-size: 1.1rem;
+            }
+
+            .btn-submit {
+                font-size: 1rem;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="back-button">
+            <a href="{% url 'dressmaking:measurements_list' %}" class="btn-back">
+                <i class="fas fa-arrow-left"></i>
+                <span>Назад к меркам</span>
+            </a>
+        </div>
+        <div class="auth-buttons">
+            <a href="{% url 'profile' %}" class="btn-auth profile-btn">
+                <i class="fas fa-user"></i>
+                <span class="btn-text">Мой профиль</span>
+            </a>
+            <a href="{% url 'logout' %}" class="btn-auth logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span class="btn-text">Выйти</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="form-container">
+            <div class="form-header">
+                <h1>Ваши мерки</h1>
+                <div class="divider"></div>
+                <p>Введите точные измерения для построения идеальной выкройки футболки</p>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="{{ form.name.id_for_label }}">Название набора мерок</label>
+                    {{ form.name }}
+                    {% if form.name.errors %}
+                    <ul class="errorlist">{{ form.name.errors }}</ul>
+                    {% endif %}
+                </div>
+
+                <!-- ========== ОСНОВНЫЕ ОБХВАТЫ ========== -->
+                <div class="form-section">
+                    <h3><i class="fas fa-ruler"></i> Основные обхваты</h3>
+                    <div class="section-hint">Измеряем сантиметровой лентой строго горизонтально</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.chest.id_for_label }}">{{ form.chest.label }}</label>
+                        {{ form.chest }}
+                        <div class="hint-text">ОГ - по выступающим точкам груди</div>
+                        {% if form.chest.errors %}
+                        <ul class="errorlist">{{ form.chest.errors }}</ul>
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.waist.id_for_label }}">{{ form.waist.label }}</label>
+                        {{ form.waist }}
+                        <div class="hint-text">ОТ - по самому узкому месту</div>
+                        {% if form.waist.errors %}
+                        <ul class="errorlist">{{ form.waist.errors }}</ul>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.hips.id_for_label }}">{{ form.hips.label }}</label>
+                        {{ form.hips }}
+                        <div class="hint-text">ОБ - по самым выступающим точкам</div>
+                        {% if form.hips.errors %}
+                        <ul class="errorlist">{{ form.hips.errors }}</ul>
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.neck.id_for_label }}">{{ form.neck.label }}</label>
+                        {{ form.neck }}
+                        <div class="hint-text">ОШ - вокруг шеи, над седьмым шейным позвонком</div>
+                        {% if form.neck.errors %}
+                        <ul class="errorlist">{{ form.neck.errors }}</ul>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- ========== ДЛИНЫ ========== -->
+                <div class="form-section">
+                    <h3><i class="fas fa-arrows-alt"></i> Длины</h3>
+                    <div class="section-hint">Измеряем вертикально, лента строго по спине/переда</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.height.id_for_label }}">{{ form.height.label }}</label>
+                        {{ form.height }}
+                        <div class="hint-text">Рост стоя босиком</div>
+                        {% if form.height.errors %}
+                        <ul class="errorlist">{{ form.height.errors }}</ul>
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.back_length.id_for_label }}">{{ form.back_length.label }}</label>
+                        {{ form.back_length }}
+                        <div class="hint-text">Дтс - от основания шеи до талии сзади</div>
+                        {% if form.back_length.errors %}
+                        <ul class="errorlist">{{ form.back_length.errors }}</ul>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.front_length.id_for_label }}">{{ form.front_length.label }}</label>
+                        {{ form.front_length }}
+                        <div class="hint-text">Дтп - от основания шеи до талии спереди</div>
+                        {% if form.front_length.errors %}
+                        <ul class="errorlist">{{ form.front_length.errors }}</ul>
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.hip_length.id_for_label }}">{{ form.hip_length.label }}</label>
+                        {{ form.hip_length }}
+                        <div class="hint-text">Длб - от талии до линии бедер сбоку</div>
+                        {% if form.hip_length.errors %}
+                        <ul class="errorlist">{{ form.hip_length.errors }}</ul>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.armhole_height.id_for_label }}">{{ form.armhole_height.label }}</label>
+                        {{ form.armhole_height }}
+                        <div class="hint-text">Впрз - от основания шеи до линии проймы сзади</div>
+                        {% if form.armhole_height.errors %}
+                        <ul class="errorlist">{{ form.armhole_height.errors }}</ul>
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.shoulder_length.id_for_label }}">{{ form.shoulder_length.label }}</label>
+                        {{ form.shoulder_length }}
+                        <div class="hint-text">Шп - от основания шеи до крайней точки плеча</div>
+                        {% if form.shoulder_length.errors %}
+                        <ul class="errorlist">{{ form.shoulder_length.errors }}</ul>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.sleeve_length.id_for_label }}">{{ form.sleeve_length.label }}</label>
+                        {{ form.sleeve_length }}
+                        <div class="hint-text">Др - от плеча до желаемой длины рукава</div>
+                        {% if form.sleeve_length.errors %}
+                        <ul class="errorlist">{{ form.sleeve_length.errors }}</ul>
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.garment_length.id_for_label }}">{{ form.garment_length.label }}</label>
+                        {{ form.garment_length }}
+                        <div class="hint-text">Ди - желаемая длина футболки</div>
+                        {% if form.garment_length.errors %}
+                        <ul class="errorlist">{{ form.garment_length.errors }}</ul>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- ========== ОБХВАТЫ ДЛЯ РУКАВА ========== -->
+                <div class="form-section">
+                    <h3><i class="fas fa-hand-peace"></i> Обхваты для рукава</h3>
+                    <div class="section-hint">Для построения правильного рукава</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.arm_circumference.id_for_label }}">{{ form.arm_circumference.label }}</label>
+                        {{ form.arm_circumference }}
+                        <div class="hint-text">Оп - под мышкой, рука расслаблена</div>
+                        {% if form.arm_circumference.errors %}
+                        <ul class="errorlist">{{ form.arm_circumference.errors }}</ul>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- ========== ПРИБАВКИ ========== -->
+                <div class="form-section">
+                    <h3><i class="fas fa-plus-circle"></i> Прибавки на свободу облегания</h3>
+                    <div class="section-hint">Чем больше прибавка, тем свободнее изделие</div>
+                </div>
+
+                <div class="form-row-3">
+                    <div class="form-group">
+                        <label for="{{ form.chest_ease.id_for_label }}">{{ form.chest_ease.label }}</label>
+                        {{ form.chest_ease }}
+                        <div class="hint-text">Пг - по груди</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.armhole_ease.id_for_label }}">{{ form.armhole_ease.label }}</label>
+                        {{ form.armhole_ease }}
+                        <div class="hint-text">Пспр - на свободу проймы</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.hips_ease.id_for_label }}">{{ form.hips_ease.label }}</label>
+                        {{ form.hips_ease }}
+                        <div class="hint-text">Пб - по бедрам</div>
+                    </div>
+                </div>
+
+                <div class="form-row-3">
+                    <div class="form-group">
+                        <label for="{{ form.neck_back_width_ease.id_for_label }}">{{ form.neck_back_width_ease.label }}</label>
+                        {{ form.neck_back_width_ease }}
+                        <div class="hint-text">Пшгс - к ширине горловины</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.neck_back_height_ease.id_for_label }}">{{ form.neck_back_height_ease.label }}</label>
+                        {{ form.neck_back_height_ease }}
+                        <div class="hint-text">Пвгс - к высоте горловины</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.back_mid_ease.id_for_label }}">{{ form.back_mid_ease.label }}</label>
+                        {{ form.back_mid_ease }}
+                        <div class="hint-text">Пдтс - к средней линии спинки</div>
+                    </div>
+                </div>
+
+                <div class="form-row-3">
+                    <div class="form-group">
+                        <label for="{{ form.waist_ease.id_for_label }}">{{ form.waist_ease.label }}</label>
+                        {{ form.waist_ease }}
+                        <div class="hint-text">Пт - по талии</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.arm_ease.id_for_label }}">{{ form.arm_ease.label }}</label>
+                        {{ form.arm_ease }}
+                        <div class="hint-text">Поп - к обхвату плеча</div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-save"></i>
+                    <span>Сохранить мерки и продолжить</span>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Nitochka</p>
+    </footer>
+</body>
+</html>
